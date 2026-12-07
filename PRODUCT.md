@@ -41,6 +41,7 @@ The visual direction is inspired by Giving Kitchen's editorial warmth: one huge 
 - Required sections: about, history, vision and mission, committee, flagship event.
 - Eight history milestones, eight committee members, seven chapters, four ticket tiers, two programme days, five festival zones and four involvement paths are present.
 - All actions are demonstrations. Forms and the newsletter validate locally, show a success state and send nothing. The weekend plan is stored in memory only and disappears with the tab.
+- Every hero and history photograph opens in a larger print viewer. The viewer is a native dialog, returns focus to the photograph, and announces the AI-generated fictional-image disclosure.
 - The original Rantau UK mark is an authored wau-inspired crescent. No official crest, Jata Negara, government seal or real BPN UK identity is used.
 - The UK chapter map and the Riverside Fields site plan are authored illustrations. The UK outline is attributed Natural Earth geometry; the venue does not exist.
 - New visual work should preserve the visible fictional notice and the static, backend-free delivery.

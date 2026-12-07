@@ -830,6 +830,60 @@
     });
   });
 
+  /* Photo viewer ---------------------------------------------------------- */
+  const photoDialog = $("#photo-dialog");
+  const photoDialogImage = $(".photo-dialog__image", photoDialog || document);
+  const photoDialogCaption = $(".photo-dialog__caption", photoDialog || document);
+  const photoClose = $("[data-photo-close]", photoDialog || document);
+  let activePhoto = null;
+
+  function openPhoto(button) {
+    if (!photoDialog || !photoDialogImage) return;
+    const image = $("img", button);
+    if (!image) return;
+    activePhoto = button;
+    photoDialogImage.src = image.currentSrc || image.src;
+    photoDialogImage.alt = image.alt || "";
+    if (photoDialogCaption) photoDialogCaption.textContent = button.dataset.caption || image.alt || "";
+    const rect = button.getBoundingClientRect();
+    const targetMax = Math.min(window.innerWidth * 0.92, 1040);
+    const maxImageHeight = window.innerHeight * 0.72;
+    const sourceWidth = Number(image.getAttribute("width")) || image.naturalWidth || 4;
+    const sourceHeight = Number(image.getAttribute("height")) || image.naturalHeight || 5;
+    const aspect = sourceWidth / sourceHeight;
+    let imageWidth = targetMax - 24;
+    let imageHeight = imageWidth / aspect;
+    if (imageHeight > maxImageHeight) {
+      imageHeight = maxImageHeight;
+      imageWidth = imageHeight * aspect;
+    }
+    const frameWidth = Math.min(targetMax, imageWidth + 24);
+    const frame = $(".photo-dialog__frame", photoDialog);
+    if (frame) frame.style.width = `${frameWidth}px`;
+    photoDialog.style.setProperty("--photo-dx", `${(rect.left + rect.width / 2) - window.innerWidth / 2}px`);
+    photoDialog.style.setProperty("--photo-dy", `${(rect.top + rect.height / 2) - window.innerHeight / 2}px`);
+    photoDialog.style.setProperty("--photo-scale", `${Math.max(0.3, Math.min(1, rect.width / frameWidth))}`);
+    photoDialog.showModal();
+    if (frame) frame.scrollTop = 0;
+    if (photoClose) photoClose.focus({ preventScroll: true });
+  }
+
+  $$("[data-photo]").forEach((button) => {
+    button.addEventListener("click", () => openPhoto(button));
+  });
+
+  if (photoDialog) {
+    enableLightDismiss(photoDialog);
+    if (photoClose) photoClose.addEventListener("click", () => photoDialog.close());
+    photoDialog.addEventListener("close", () => {
+      const trigger = activePhoto;
+      activePhoto = null;
+      if (trigger && typeof trigger.focus === "function") {
+        trigger.focus({ preventScroll: true });
+      }
+    });
+  }
+
   /* Demo links ------------------------------------------------------------ */
   $$("[data-demo-link]").forEach((link) => {
     link.addEventListener("click", (event) => {

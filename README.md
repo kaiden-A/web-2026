@@ -34,7 +34,7 @@ The site can also be opened directly from `index.html` in most browsers, but a l
 | `css/festival.css` | The night chapter, site map illustration, programme and tickets. |
 | `css/responsive.css` | Original breakpoints from 1180px down to 320px. |
 | `css/redesign.css` | The current visual layer: header, hero collage, stats, mastheads, paper edges, cards, newsletter, footer and responsive overrides. Loaded last. |
-| `js/app.js` | Chapter explorer, filters, countdown, day/night map, tabs, plan, dialogs, glossary and the demo newsletter. |
+| `js/app.js` | Chapter explorer, filters, countdown, day/night map, tabs, plan, dialogs, photo viewer, glossary and the demo newsletter. |
 | `assets/` | Custom logo, favicon, OG card (SVG and PNG). |
 | `assets/images/` | Integrated photos plus naming, ratios and integration notes. Ten of 27 slots are live. |
 | `IMAGE-PROMPTS.md` | 27 production-ready Gemini prompts for the photo phase, with filenames, ratios and alt text. |
@@ -82,6 +82,8 @@ The site can also be opened directly from `index.html` in most browsers, but a l
 - **Weekend plan** — save any programme event; view, remove or clear it. Stored in memory only.
 - **Demo forms** — ticket tier calculator with a generated demo reference; join, volunteer, stall, affiliation and partnership mock forms with native validation and success states.
 - **Newsletter** — first name and email validate locally, then show “nothing was sent or stored”. No network request, no storage.
+- **Photo viewer** — every hero and history photograph is a button. Click or tap to lift it into a larger print viewer; Escape, the close button or a backdrop click returns focus to the photo.
+- **Paper lift** — hero photos, history prints, the `42` seal and the two-door panels rise and cast a paper edge on hover/focus. All transforms are disabled under reduced motion.
 - **Malay glossary** — dotted-underlined words open a small definition popover on the page.
 - **Mobile menu** — a full-height native dialog with animated burger/close icon and staggered links.
 

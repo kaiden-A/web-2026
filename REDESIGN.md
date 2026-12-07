@@ -281,7 +281,7 @@ Final verification:
 | Horizontal overflow at 320 / 360 / 768 / 1024 / 1100 / 1280 / 1920 | None |
 | Axe WCAG 2.1/2.2 A + AA | 0 violations on desktop, mobile and 404 |
 | Reduced motion | All 27 tagline words lit, no reveal opacity, countdown static, no card animations |
-| Interactions | Chapter explorer, committee filter, history rail, plan save, day/night toggle, programme tabs, glossary, ticket modal, newsletter and countdown pause all pass |
+| Interactions | Chapter explorer, committee filter, history rail, plan save, day/night toggle, programme tabs, glossary, ticket modal, newsletter, photo viewer, paper lifts and countdown pause all pass |
 | Console errors | None |
 | Demo honesty | No network requests from forms; newsletter success states “nothing was sent or stored” |
 
@@ -289,6 +289,7 @@ Final captures:
 
 - `.shots/redesign/desktop-full.png`, `tablet-full.png`, `mobile-full.png`
 - `.shots/redesign/desktop-hero.png`, `mobile-hero.png`, `mobile-menu-new.png`
+- `.shots/redesign/popup-hover2.png`, `popup-portrait-fit.png`, `popup-landscape-fit.png`, `popup-mobile-final.png`, `popup-doors.png`, `popup-history.png`, `popup-history-open.png`
 - `.shots/redesign/404.png`, `404-320.png`
 - `.shots/redesign/320-hero.png`, `320-festival.png`
 - `.shots/compare-hero.jpg`, `.shots/compare-full.jpg`

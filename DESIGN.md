@@ -83,6 +83,8 @@ Hierarchy:
 - **Involvement:** pastel icon plates, Fraunces titles, coral arrows, honest demo footer.
 - **Two doors:** coral “Join the network” and navy “Come to the festival” panels with full-width action rows.
 - **Newsletter:** blush panel with a plain-language demo notice and an inline success state. Nothing is sent or stored.
+- **Photo viewer:** every hero/history photo is a button. It lifts from its frame into a cream print viewer with a caption and AI disclosure. Native `<dialog>`, focus return, Escape and light dismiss.
+- **Paper lift:** hero photos, history prints, the `42` seal and the two-door panels cast a paper edge and rise on hover/focus. The clipped frames sit inside unclipped shadow wrappers so the cut corners keep their shadow.
 - **Dialogs:** native `<dialog>`, cream shell, cut corners, Fraunces title. Forms keep their existing validation and success states.
 
 ## Motion
@@ -90,7 +92,8 @@ Hierarchy:
 - Base curve `cubic-bezier(0.22, 1, 0.36, 1)`. Layout 300–500ms; colour 200–300ms; hover lifts 2–5px, never theatrical.
 - One authored scroll moment remains: the tagline illuminates word by word. Sections reveal once on entry, then stay readable.
 - The countdown has a pause control and a static sentence for assistive technology.
-- `prefers-reduced-motion: reduce` removes parallax, entrance transforms, collage rotation, hover lifts and countdown movement, and reveals all content immediately.
+- Photo prints lift 6–8px on hover/focus and open from their own frame into the print viewer; the lift is a shadow-and-transform effect, never a layout shift.
+- `prefers-reduced-motion: reduce` removes parallax, entrance transforms, collage rotation, hover lifts, photo lifts and the viewer’s scale-in, and reveals all content immediately.
 
 ## Illustration and photography
 
