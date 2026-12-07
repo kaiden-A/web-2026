@@ -1,0 +1,127 @@
+# Design
+
+**Rantau UK · WEB '26 · December 2026**
+
+## World
+
+**A table laid for everyone.** The page is a long communal table: warm cream linen, coral serving dishes, mustard light, mint tiled walls and a midnight-blue evening. It keeps Rantau's songket grid, but the grid is now a selvedge, a dotted rule, a hand-cut paper edge and a chapter composition rather than a visible cage around every section.
+
+The redesign takes its confidence from [Giving Kitchen](https://givingkitchen.org/): one huge idea per screen, people before policy, a warm print palette, clipped ticket corners, curved paper transitions and a clear two-door header. It does not copy Giving Kitchen's photography, page architecture or brand marks. Rantau UK remains a fictional, one-page, illustrated demonstration.
+
+## Palette
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--paper` | `#F8F2E4` | Daylight ground |
+| `--paper-2` | `#F0E6D2` | Alternate warm ground |
+| `--ink` | `#14224B` | Type, navigation, night chapter |
+| `--ink-2` | `#3E4B6B` | Body copy |
+| `--ink-3` | `#5B6780` | Metadata that still passes AA |
+| `--cream` | `#FFF8EC` | Type on ink and coral |
+| `--coral` | `#C8471F` | Primary action, key words |
+| `--coral-bright` | `#E85B2A` | Large decorative numerals only |
+| `--mustard` | `#EFB13C` | Thread, lanterns, festival light |
+| `--mint` | `#CFE2D6` | Stats and impact panels |
+| `--sky` | `#C6E3F6` | Vision, stories, notices |
+| `--blush` | `#F3D8CB` | Newsletter and warm insets |
+| `--night` | `#101C3E` | Hero, festival, footer |
+| `--night-2` | `#1A2A57` | Night panels |
+| `--line` | `#DFD5C2` | Rules on cream |
+
+No gradient text. Backgrounds are flat colour plus a small number of authored patterns: songket dot lattice, concentric night-market linework and the selvedge stripe.
+
+## Type
+
+- **Fraunces** — display serif, headlines, pull quotes, names, ticket numerals. Weights 500–700, italic for one word or one quote. This is the warm editorial voice.
+- **Manrope** — body, navigation, labels and the giant chapter mastheads. Extended to 800 for display caps. It keeps the interface plainspoken.
+- **Geist Mono** — facts, dates, routes, coordinates and captions. Used as data, never as a costume.
+
+Hierarchy:
+
+- Hero: `clamp(3.15rem, 7.2vw, 6.3rem)`, line-height 0.92.
+- Chapter mastheads: `clamp(2.7rem, 6.4vw, 5.8rem)`, uppercase, 800, tight tracking, with the first word in coral.
+- Section decks: Fraunces 600, `clamp(1.65rem, 3vw, 2.55rem)`.
+- Body: 17px, 1.65 line-height, 55ch maximum.
+- Quotes: Fraunces italic, 28–44px.
+- Captions: 9–11px mono, but never the only place a fact appears.
+
+`text-wrap: balance` on headings and `pretty` on body copy.
+
+## Shape and surface
+
+- **Two opposite cut corners** on buttons, media frames and feature cards (top-left and bottom-right, 14–36px). This is the site's signature, replacing the generic rounded card. Focus outlines stay rectangular and visible.
+- **Paper edges**: an irregular hand-cut wave in the colour of the incoming section, drawn with a CSS mask. Stats, vision, committee, festival, voices, involvement and footer each arrive on their own edge.
+- **Selvedge stripe**: a three-colour coral/mustard/ink ribbon used under feature media and at the footer. Repeated media use a quieter two-colour ribbon.
+- **Songket dot lattice**: tiny diamonds at 4–8% opacity on the hero, vision and stories. One or two rooms, not every room.
+- **Dotted rules** in mint/ink replace thin solid dividers in stats, commitments and values.
+- **Concentric night linework** and a dot field give the festival chapter depth without a gradient.
+
+## Layout
+
+- 1280px maximum, fluid 20–48px gutters, 72–120px section rhythm.
+- Chapter mastheads use a two-column editorial split: the huge label on the left, the Fraunces deck and body on the right. On mobile they stack.
+- Hero: a dark opening with a two-column editorial split. The copy carries the headline, actions and language note; the visual is a layered collage of the chapter map postcard, a mustard archive ticket and a coral `42` seal.
+- History: a full-width masthead, then a sticky year index beside a vertical print archive. Each milestone is an image-led spread, not a card.
+- Vision: a sky room with a midnight manifesto card and a four-cell numbered ledger.
+- Committee: a four-column portrait index (three, two, one at breakpoints) with colour-block portrait plates and editorial captions.
+- Festival: a midnight poster chapter, the deliberate change of light. Countdown, site plan, programme and tickets keep their existing interactions.
+- Stories: one large midnight feature quote and one cream aside, on a dotted sky panel.
+- Involvement: four cut-corner invitation cards on paper, followed by a two-door closing band.
+- Footer: newsletter panel above a night footer with a curved top and a selvedge baseline.
+
+## Components
+
+- **Buttons:** uppercase 11–12px, 800 weight, 0.075em tracking, 48px minimum height, double-cut corners. Primary coral, secondary ink outline, gold on night, cream outline on night. Arrows move 3px on hover.
+- **Header:** midnight bar, coral mark, cream nav, a quiet “Join free” link and a coral “Festival tickets” button. The demo bar stays mustard.
+- **Chapter mastheads:** label + deck + body, with a rule beneath. No small eyebrow kickers.
+- **Stats:** a mint band with four giant coral numerals, dotted dividers, short captions and two actions.
+- **History:** coral year, Fraunces title, authored illustration with a selvedge edge, and a full-width mission quote between milestones.
+- **Vision:** midnight manifesto card with a mustard label, a numbered commitment ledger and a three-column values row.
+- **Committee:** illustration plates, coral role, Fraunces name, mono route, short bio, italic pull quote, filter tags.
+- **Festival:** mustard countdown poster, coral/mustard ticket cards, cream site plan, dotted programme rows, gold actions.
+- **Stories:** midnight feature card with a coral quote mark and mustard selvedge; cream aside with a dotted rule.
+- **Involvement:** pastel icon plates, Fraunces titles, coral arrows, honest demo footer.
+- **Two doors:** coral “Join the network” and navy “Come to the festival” panels with full-width action rows.
+- **Newsletter:** blush panel with a plain-language demo notice and an inline success state. Nothing is sent or stored.
+- **Dialogs:** native `<dialog>`, cream shell, cut corners, Fraunces title. Forms keep their existing validation and success states.
+
+## Motion
+
+- Base curve `cubic-bezier(0.22, 1, 0.36, 1)`. Layout 300–500ms; colour 200–300ms; hover lifts 2–5px, never theatrical.
+- One authored scroll moment remains: the tagline illuminates word by word. Sections reveal once on entry, then stay readable.
+- The countdown has a pause control and a static sentence for assistive technology.
+- `prefers-reduced-motion: reduce` removes parallax, entrance transforms, collage rotation, hover lifts and countdown movement, and reveals all content immediately.
+
+## Illustration
+
+All portraits, archive scenes, maps and motifs remain authored vector. The hero collage is built from the existing map and a typographic archive ticket, not stock photography. Captions explicitly say “authored illustration, not a photograph” and “fictional network”. There is no AI-generated raster art, no stock portrait and no official crest, seal or real BPN UK mark.
+
+## Copy
+
+- English, with Malay used naturally and explained in place: *merantau*, *anak rantau*, *kampung*, *gotong-royong*, *muhibbah*, *hormat*, *balik kampung*, *Jalan Makan*, *Pentas Utama*, *Pasar Malam*.
+- Every number and name comes from `content.json`. No customer, sponsor, award or proof is invented beyond the supplied fictional brief.
+- System messages are calm and specific: “Demo only — nothing is sent or stored.” Forms never send data.
+
+## Accessibility
+
+- Semantic landmarks, one `main`, one `h1`, ordered headings, labelled sections, skip link.
+- Native dialogs and popovers, focus return, light dismiss and `overscroll-behavior: contain`.
+- Tabs keep roving tabindex, arrow/Home/End keys and `hidden="until-found"` panels.
+- Forms keep visible labels, required fields, native validation, inline status and a focused success heading.
+- All text passes 4.5:1; display text at 3:1 or better. Coral is used for large type or paired with cream at 4.54:1. `coral-deep` is used for small coral text. Axe (WCAG 2.1/2.2 AA) reports 0 violations in the final pass.
+- Focus rings are 3px mustard with 3px offset. Selection is mustard on ink.
+- Every motion, filter, plan, map and glossary interaction has a keyboard and reduced-motion path.
+- 320px is the minimum width; no horizontal overflow.
+
+## Rules for future work
+
+1. Keep the demo label visible. It is part of the design system, not a footnote.
+2. Do not introduce official crests, the Jata Negara or real BPN UK assets.
+3. Keep the page readable without JavaScript; interactions may enhance, never gate the facts.
+4. Use the chapter masthead and the cut-corner language before adding another row of floating cards.
+5. Use one giant display moment per viewport. Do not stack two competing shouts.
+6. Keep coral for action and large numerals; use `coral-deep` for small text. Never mustard for body text on cream.
+7. Any new illustration should be authored vector in the same flat, warm, two-tone-plus-mustard language.
+8. Any new form must say what it does, send nothing, and show a calm success state.
+9. Prefer paper edges, dotted rules and selvedge over generic rounded cards and drop shadows.
+10. If a section starts to feel like a dashboard, reduce it to one headline, one number or one image and let it breathe.

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Rantau UK — design tokens
+   World: a table laid for everyone. Warm cream, midnight blue, coral,
+   mustard and mint; songket selvedge, cut paper, night-market light.
+   ========================================================================== */
+
+:root {
+  /* Ground */
+  --paper: #F8F2E4;
+  --paper-2: #F0E6D2;
+  --paper-3: #E7D9BF;
+  --white: #FFFDF7;
+  --mint: #CFE2D6;
+  --sage: #CFE2D6;
+  --sage-deep: #A9C9B8;
+  --sky: #C6E3F6;
+  --sky-deep: #9CCAE8;
+  --blush: #F3D8CB;
+  --blush-deep: #E6B9A4;
+
+  /* Ink */
+  --ink: #14224B;
+  --ink-2: #3E4B6B;
+  --ink-3: #5B6780;
+  --cream: #FFF8EC;
+  --cream-2: #F1E6D2;
+
+  /* Signal */
+  --coral: #C8471F;
+  --coral-deep: #A83715;
+  --coral-bright: #E85B2A;
+  --crimson: #C8471F;
+  --crimson-deep: #A83715;
+  --gold: #EFB13C;
+  --gold-deep: #B87A12;
+  --gold-soft: #F7E2B4;
+  --mustard: #EFB13C;
+
+  /* Night */
+  --night: #101C3E;
+  --malam: #101C3E;
+  --night-2: #1A2A57;
+  --malam-2: #1A2A57;
+  --night-3: #22356B;
+  --malam-3: #22356B;
+  --malam-line: rgba(255, 248, 236, 0.16);
+  --malam-line-strong: rgba(239, 177, 60, 0.42);
+
+  /* Structure */
+  --line: #DFD5C2;
+  --line-strong: #C8B99D;
+  --line-gold: rgba(184, 122, 18, 0.35);
+
+  /* Type */
+  --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Radius and cut */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-xl: 14px;
+  --r-full: 999px;
+  --cut-sm: 10px;
+  --cut-md: 16px;
+  --cut-lg: 24px;
+  --cut-xl: 36px;
+
+  /* Spacing scale */
+  --s-25: 2px;
+  --s-50: 4px;
+  --s-75: 8px;
+  --s-100: 12px;
+  --s-200: 16px;
+  --s-300: 24px;
+  --s-400: 32px;
+  --s-500: 40px;
+  --s-600: 56px;
+  --s-700: 72px;
+  --s-800: 88px;
+  --s-900: 112px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 200ms;
+  --base: 300ms;
+  --slow: 500ms;
+  --reveal: 700ms;
+
+  /* Chrome */
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4.2vw, 48px);
+  --demo-h: 38px;
+  --header-h: 82px;
+  --anchor-offset: 152px;
+
+  /* Elevation (used only for floating chrome) */
+  --shadow-float: 0 1px 2px rgba(16, 28, 62, 0.08), 0 18px 40px -18px rgba(16, 28, 62, 0.34);
+  --shadow-modal: 0 2px 8px rgba(16, 28, 62, 0.16), 0 40px 80px -28px rgba(16, 28, 62, 0.6);
+
+  /* Map illustration (day defaults) */
+  --v-grass: #D7E3CC;
+  --v-path: #F7F0DF;
+  --v-line: #B9C9AB;
+  --v-tent: #FFFDF7;
+  --v-tent-line: #14224B;
+  --v-accent: #C8471F;
+  --v-water: #A9CADC;
+  --v-water-line: #7FA4B8;
+  --v-tree: #B6C4A2;
+  --v-tree-line: #8A9A74;
+  --v-text: #14224B;
+  --v-lamp: #EFB13C;
+  --v-glow: 0;
+  --v-crowd: #14224B;
+}

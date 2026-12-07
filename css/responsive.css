@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .brand__sub { display: none; }
+  .nav-list a { padding-inline: 9px; font-size: 12px; }
+  .committee-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer__top { gap: var(--s-600); }
+  .footer__cols { gap: var(--s-300); }
+}
+
+@media (max-width: 1080px) {
+  .nav-desktop { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .header-actions { margin-left: auto; }
+  .hero__grid { gap: var(--s-600); }
+  .hero__title { font-size: clamp(2.6rem, 6vw, 3.5rem); }
+  .history__grid { grid-template-columns: 260px minmax(0, 1fr); gap: var(--s-500); }
+  .committee-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .involved-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .involve-card { min-height: 210px; }
+  .ticket-grid { grid-template-columns: repeat(2, 1fr); }
+  .ticket-card { min-height: 210px; }
+}
+
+@media (max-width: 980px) {
+  .section { padding-block: var(--s-800); }
+  .hero { padding-block: var(--s-600) var(--s-700); }
+  .hero__grid { grid-template-columns: 1fr; gap: var(--s-600); }
+  .hero__copy { padding-top: 0; max-width: 720px; }
+  .hero__visual { max-width: 620px; width: 100%; }
+  .uk-map { max-height: 640px; }
+  .uk-map__svg { max-height: 640px; }
+  .fact-strip { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: var(--s-600); }
+
+  .history__grid { grid-template-columns: 1fr; gap: var(--s-500); }
+  .history__rail-inner { position: static; }
+  .history__rail .section-title { max-width: 640px; }
+  .year-rail {
+    display: flex;
+    gap: 8px;
+    margin-top: var(--s-300);
+    padding: 0 0 var(--s-100);
+    border-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .year-rail::-webkit-scrollbar { display: none; }
+  .year-link {
+    grid-template-columns: 1fr;
+    flex: none;
+    padding: 8px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  .year-link span { font-size: 9px; }
+  .year-link.is-active { border-bottom-color: var(--gold); }
+  .year-link.is-active::before { display: none; }
+  .rail-progress { display: none; }
+
+  .vision__head,
+  .committee__head,
+  .voices__head,
+  .involved__head { grid-template-columns: 1fr; gap: var(--s-300); align-items: start; }
+  .section-body--right { margin-left: 0; }
+  .vision__grid { grid-template-columns: 1fr; }
+  .vision__statement { min-height: 380px; }
+  .values__grid { grid-template-columns: 1fr; gap: 1px; }
+
+  .festival__head { grid-template-columns: 1fr; gap: var(--s-400); }
+  .countdown-card { max-width: 560px; }
+  .festival-stats { grid-template-columns: repeat(4, 1fr); }
+  .venue-block { grid-template-columns: 1fr; }
+  .venue__detail { min-height: 0; }
+  .venue__detail-art { max-width: 320px; }
+
+  .site-footer .footer__top { grid-template-columns: 1fr; gap: var(--s-500); }
+  .footer__cols { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .committee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voice-grid { grid-template-columns: 1fr; }
+  .festival-stats { grid-template-columns: repeat(2, 1fr); }
+  .festival__actions .btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 720px) {
+  :root { --anchor-offset: 120px; }
+  .chip,
+  .filter-bar .chip,
+  .chapter-list .chip,
+  .save-btn,
+  .light-toggle__btn,
+  .countdown-card__pause,
+  .zone,
+  .year-link,
+  .plan-row__remove { min-height: 44px; }
+  .zone { padding-block: 10px; }
+  .festival__meta { display: grid; gap: 4px; }
+  .festival__meta span + span::before { content: none; }
+  .demo-bar__meta,
+  .demo-bar__sep { display: none; }
+  .header-actions .btn--primary { display: none; }
+  .header-inner { min-height: 66px; }
+  :root { --header-h: 66px; }
+  .hero__title { font-size: clamp(2.5rem, 9.4vw, 3.25rem); }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { width: 100%; }
+  .etymology { margin-top: var(--s-400); }
+
+  .map-card { padding: var(--s-100); border-radius: var(--r-lg); }
+  .map-card__head { padding: var(--s-100) var(--s-50) 0; }
+  .map-card__title { font-size: 18px; line-height: 26px; }
+  .map-card__coord { display: none; }
+  .chapter-list .chip { font-size: 10px; }
+  .chapter-readout { padding: var(--s-100); }
+
+  .milestone { grid-template-columns: 1fr; gap: var(--s-200); padding-block: var(--s-300); }
+  .milestone__art { max-width: 520px; }
+  .milestone__title { font-size: 21px; line-height: 28px; }
+
+  .commitments { grid-template-columns: 1fr; }
+  .commitment { min-height: 0; }
+  .vision__statement { padding: var(--s-300); min-height: 0; }
+  .statement__text { max-width: none; }
+  .values { margin-top: var(--s-500); }
+  .value { min-height: 140px; padding: var(--s-300) var(--s-200); }
+
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: var(--s-200); }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .committee__note { font-size: 8px; }
+
+  .involved-grid { grid-template-columns: 1fr; }
+  .involved__strip { flex-direction: column; gap: 6px; }
+
+  .programme__head,
+  .tickets__head { align-items: flex-start; }
+  .programme__note,
+  .tickets__note { max-width: none; }
+  .festival__stats { margin-top: var(--s-400); }
+
+  .venue { padding: var(--s-100); }
+  .venue__stage { display: flex; flex-wrap: wrap; align-content: flex-start; padding: 8px; gap: 6px 4px; }
+  .venue__svg { flex: 1 1 100%; border-radius: var(--r-sm); }
+  .venue .zone {
+    position: static;
+    transform: none;
+    margin: 0;
+    min-height: 32px;
+    font-size: 9px;
+    box-shadow: none;
+  }
+  .venue .zone:hover { transform: none; }
+  .venue__note { padding-bottom: var(--s-100); }
+
+  .tablist { margin-inline: calc(var(--gutter) * -0.25); padding-inline: calc(var(--gutter) * 0.25); }
+  .schedule__row { grid-template-columns: 54px minmax(0, 1fr); gap: 8px 12px; }
+  .save-btn { grid-column: 2; justify-self: start; }
+  .schedule__event { font-size: 13px; line-height: 21px; }
+
+  .ticket-grid { grid-template-columns: 1fr; }
+  .ticket-card { min-height: 0; }
+  .festival__actions { flex-direction: column; align-items: stretch; }
+  .festival__actions .btn { width: 100%; }
+
+  .footer__cols { grid-template-columns: 1fr 1fr; gap: var(--s-300); }
+  .footer__col:last-child { grid-column: 1 / -1; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .footer__legal { flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .meta-line { font-size: 9px; gap: 6px; }
+  .demo-bar__text { font-size: 10px; gap: 6px; }
+  .demo-bar__more { flex: none; width: 32px; padding: 0; justify-content: center; }
+  .demo-bar__more .icon { display: block; width: 16px; height: 16px; }
+  .demo-bar__more-text { display: none; }
+  .demo-bar { gap: 8px; }
+  .committee-grid { grid-template-columns: 1fr; }
+  .member__portrait { aspect-ratio: 5 / 4; }
+  .member__portrait svg { object-fit: cover; }
+  .footer__cols { grid-template-columns: 1fr; }
+  .footer__col:last-child { grid-column: auto; }
+  .fact-strip { grid-template-columns: 1fr 1fr; }
+  .fact { padding: var(--s-200) var(--s-100); }
+  .fact dd { font-size: 26px; }
+  .tagline__foot { flex-direction: column; align-items: flex-start; gap: var(--s-100); }
+  .tagline__thread { width: 100%; }
+  .venue__detail { padding: var(--s-200); }
+  .venue__detail-art { display: none; }
+  .modal__shell { padding: 20px 18px 24px; }
+  .mode-picker { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .plan-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+    padding-left: var(--s-200);
+  }
+  .toast { bottom: 84px; }
+  .countdown { gap: 4px; }
+  .countdown__unit { padding: 9px 2px; }
+  .countdown__unit span { font-size: 20px; }
+  .light-toggle__btn { padding-inline: 9px; }
+  .venue__toolbar { align-items: flex-start; }
+}
+
+@media (max-width: 400px) {
+  .demo-bar__more { font-size: 10px; }
+  .hero__title { font-size: 2.3rem; }
+  .map-node b { font-size: 6px; }
+  .chapter-list { gap: 4px; }
+  .chapter-list .chip { font-size: 9px; padding-inline: 8px; }
+  .brand__word { font-size: 17px; }
+  .btn--lg { font-size: 15px; padding-inline: 18px; }
+  .voice { padding: var(--s-300) var(--s-200); }
+  .modal { width: calc(100vw - 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle__lines span,
+  .map-node span,
+  .member__portrait svg,
+  .member,
+  .commitment,
+  .involve-card,
+  .btn,
+  .chip,
+  .text-link { transition: none; }
+}
