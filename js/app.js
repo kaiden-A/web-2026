@@ -753,10 +753,12 @@
   const glossDef = $("[data-gloss-def]", glossPop || document);
   const glossClose = $("[data-gloss-close]", glossPop || document);
   let activeGloss = null;
+  let glossOpenedAt = 0;
 
   function openGloss(button) {
     if (!glossPop) return;
     activeGloss = button;
+    glossOpenedAt = Date.now();
     if (glossTerm) glossTerm.textContent = button.dataset.term || "";
     if (glossDef) glossDef.textContent = button.dataset.def || "";
     if (typeof glossPop.showPopover === "function") {
@@ -804,7 +806,9 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && activeGloss) closeGloss();
   });
-  window.addEventListener("scroll", () => { if (activeGloss) closeGloss(); }, { passive: true });
+  window.addEventListener("scroll", () => {
+    if (activeGloss && Date.now() - glossOpenedAt > 300) closeGloss();
+  }, { passive: true });
   window.addEventListener("resize", () => { if (activeGloss) closeGloss(); });
 
   /* Demo newsletter -------------------------------------------------------- */

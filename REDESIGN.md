@@ -52,7 +52,7 @@ Keep these:
 - The **woven-grid idea** and songket/batik world.
 - The **one-page architecture** that lets a reviewer find every required section quickly.
 - The **real interactions**: chapter explorer, committee filter, history rail, countdown, site-plan day/night toggle, programme tabs, weekend plan, demo forms, glossary.
-- The **authored vector portraits and archive scenes** — they are distinctive and honest.
+- The **authored vector portraits** and the original archive scenes - distinctive and honest. The archive scenes have since been replaced by ten AI-generated photographs; the portraits remain vector.
 - The **accessibility work**: semantics, focus, dialogs, reduced motion.
 - The **copy voice**: warm, specific, a little playful, never bureaucratic.
 
@@ -133,9 +133,9 @@ Hierarchy:
 
 ## 5. Page-by-page changes
 
-### Header and demo bar
+### Header and top strip
 
-- Demo bar stays mustard, but becomes a compact editorial strip with a coral dot and a clear “What this means” link.
+- The top demo strip was removed after review at the client's request. The header now begins at the top of the viewport; the demo notice remains in the footer, mobile menu, forms and map note.
 - Header becomes **deep navy**, with a coral mark and cream navigation. This immediately signals the new temperature and frames the hero.
 - Add a quiet “Join free” text link beside the coral “Festival tickets” button, giving the site the same two-door clarity as Giving Kitchen.
 - Mobile menu becomes a navy chapter sheet with enormous Fraunces links, coral numerals and a footer CTA.
@@ -145,9 +145,9 @@ Hierarchy:
 - Replace the polite two-column card layout with a **full-bleed midnight-blue opening** and a warm collage:
   - left: a place line, a huge Fraunces headline with italic coral/gold emphasis, a short serif lede, two clear actions, and the `anak rantau` note;
   - right: the chapter map as a cream **postcard**, tilted 1–2°, with a clipped corner;
-  - layered behind it: a small mustard “Est. 1998 · Bloomsbury kitchen table” ticket;
+  - above it: a three-photo community collage (communal table, teh tarik, rainy London);
   - overlapping the postcard: a circular **42 associations** seal.
-- Add a caption: “Authored illustration · fictional network” to keep the honesty visible.
+- Add a caption: “AI-generated images of a fictional network” to keep the honesty visible.
 - End the hero on a curved edge into the mint stats band.
 
 ### New stats band
@@ -186,7 +186,7 @@ Hierarchy:
 - Role becomes coral uppercase; name becomes Fraunces; route stays mono.
 - The pull quote becomes italic serif, set off by a mustard rule.
 - Filter chips become square-cut tags; selected state uses ink fill and a coral dot.
-- Keep the “illustrations, not photographs” note, but set it as a proper caption rather than a whisper.
+- Keep an honesty note. It now says the archive images are AI-generated, the 2026 network diagram is an illustration, and all people/places are fictional.
 
 ### Festival chapter
 
@@ -240,7 +240,7 @@ Hierarchy:
 - `404.html`: new layout and shared styles.
 - `DESIGN.md`, `PRODUCT.md`, `README.md`: updated to describe the new system and the reason for the change.
 
-No build step, no backend, no new dependencies, no external images. All illustrations remain authored vector. The demo label stays visible everywhere.
+No build step, no backend and no new dependencies. Ten of the 27 image slots are integrated (three hero, seven history); the remaining 17 keep their vector fallbacks. The prompts for the whole set are in `IMAGE-PROMPTS.md`. The demo notice stays visible in the footer, menu, forms and map note.
 
 ---
 
@@ -252,7 +252,7 @@ No build step, no backend, no new dependencies, no external images. All illustra
 - Keyboard: skip link, nav, filters, tabs, dialogs, forms, newsletter, glossary, back-to-top.
 - Reduced motion: no parallax, no reveal delay, countdown static.
 - Forms and newsletter send/store nothing; success copy says so.
-- Demo label visible at the top, in the menu, in forms, in the footer.
+- Demo notice visible in the menu, forms, footer and map note; the fixed top strip was removed at the client's request.
 - Compare before/after full-page captures and keep the captures in `.shots/`.
 
 ---
@@ -275,9 +275,9 @@ Final verification:
 
 | Check | Result |
 | --- | --- |
-| Desktop full page | 1440 × 15,910 |
-| Tablet full page | 768 × 20,432 |
-| Mobile full page | 390 × 23,720 |
+| Desktop full page | 1440 × 16,345 |
+| Tablet full page | 768 × 20,769 |
+| Mobile full page | 390 × 24,011 |
 | Horizontal overflow at 320 / 360 / 768 / 1024 / 1100 / 1280 / 1920 | None |
 | Axe WCAG 2.1/2.2 A + AA | 0 violations on desktop, mobile and 404 |
 | Reduced motion | All 27 tagline words lit, no reveal opacity, countdown static, no card animations |

@@ -31,24 +31,6 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Demo strip: always visible, required by the brief -->
-<div class="demo-bar" role="region" aria-label="Demo content notice">
-  <p class="demo-bar__text">
-    <span class="demo-bar__dot" aria-hidden="true"></span>
-    Demo content — fictional organisation
-    <span class="demo-bar__sep" aria-hidden="true">/</span>
-    <span class="demo-bar__meta">WEB '26 hackathon</span>
-  </p>
-  <button class="demo-bar__more" type="button" popovertarget="demo-pop" aria-describedby="demo-pop" aria-label="What this means">
-    <span class="demo-bar__more-text">What this means</span>
-    <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-  </button>
-  <div id="demo-pop" class="demo-pop" popover>
-    <p><strong>This is a demonstration site.</strong> Rantau UK, its people, history, figures, venues and contact details are invented for the WEB '26 hackathon. Nothing here represents a real organisation.</p>
-    <p>No personal data is collected or stored. All forms are mock forms.</p>
-  </div>
-</div>
-
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-info" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m16-40a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-40a8 8 0 0 1 0-16h8a8 8 0 0 1 8 8Zm-8-72a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></symbol>
@@ -189,10 +171,17 @@
       </div>
 
       <div class="hero__visual">
-        <div class="hero-ticket" aria-hidden="true">
-          <span class="hero-ticket__kicker">Est. 1998</span>
-          <span class="hero-ticket__title">Bloomsbury<br>1998</span>
-          <span class="hero-ticket__meta">The first kitchen table</span>
+        <p class="hero-photos__note">AI-generated images · fictional people and places</p>
+        <div class="hero-photos">
+          <figure class="hero-photo hero-photo--a">
+            <img src="assets/images/hero-communal-table.jpg" alt="A Malaysian community sharing a meal around a long table in a London hall." width="1200" height="1500" loading="eager" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="hero-photo hero-photo--b">
+            <img src="assets/images/hero-teh-tarik.jpg" alt="Teh tarik being poured between two steel cups at a community table." width="900" height="900" loading="eager" decoding="async">
+          </figure>
+          <figure class="hero-photo hero-photo--c">
+            <img src="assets/images/hero-london-rain.jpg" alt="A rainy London street at dusk with a warm Malaysian restaurant window." width="1000" height="1250" loading="eager" decoding="async">
+          </figure>
         </div>
         <div class="map-card">
           <div class="map-card__head">
@@ -255,7 +244,7 @@
           <strong>42</strong>
           <span>associations<br>across Britain</span>
         </div>
-        <p class="hero__caption">Authored illustration, not a photograph. A fictional network.</p>
+        <p class="hero__caption">AI-generated images of a fictional network. Not real people or places.</p>
       </div>
     </div>
   </section>
@@ -338,21 +327,8 @@
 
         <div class="history__list">
           <article class="milestone" id="year-1998" data-milestone="1998" data-reveal>
-            <div class="milestone__art art art--linen" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <rect x="34" y="34" width="292" height="152" rx="10" fill="#F5F6FA" stroke="#0B1033" stroke-width="1.5"/>
-                <path d="M34 58h292" stroke="#0B1033" stroke-width="1.5"/>
-                <circle cx="49" cy="46" r="3.5" fill="#B4182D"/><circle cx="61" cy="46" r="3.5" fill="#F5C400"/><circle cx="73" cy="46" r="3.5" fill="#0B1033"/>
-                <text x="50" y="83" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">to: six postgraduate students</text>
-                <text x="50" y="99" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">subject: Raya prayers, cheap flights, spare rooms</text>
-                <rect x="50" y="112" width="230" height="8" rx="4" fill="#D5D9E8"/>
-                <rect x="50" y="126" width="196" height="8" rx="4" fill="#D5D9E8"/>
-                <rect x="50" y="140" width="214" height="8" rx="4" fill="#D5D9E8"/>
-                <rect x="50" y="154" width="128" height="8" rx="4" fill="#D5D9E8"/>
-                <path d="M283 134h18v20a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8Z" fill="#B4182D"/>
-                <path d="M301 140h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#B4182D" stroke-width="3"/>
-                <path d="M272 124c-3-5 4-7 0-12M284 124c-3-5 4-7 0-12" stroke="#0B1033" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-1998-bloomsbury.jpg" alt="A group of Malaysian postgraduate students around a desktop computer in a 1990s London student kitchen." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">1998</p>
@@ -362,20 +338,8 @@
           </article>
 
           <article class="milestone" id="year-2001" data-milestone="2001" data-reveal>
-            <div class="milestone__art art art--crimson" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <path d="M52 38l18 34 18-34ZM100 38l18 34 18-34ZM148 38l18 34 18-34ZM196 38l18 34 18-34ZM244 38l18 34 18-34Z" fill="#F5C400"/>
-                <path d="M52 38h228" stroke="#F5C400" stroke-width="1.5" stroke-linecap="round"/>
-                <g transform="rotate(-7 180 130)">
-                  <path d="M62 96h236v74a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10Z" fill="#F5F6FA"/>
-                  <path d="M74 96v84M286 96v84" stroke="#0B1033" stroke-width="1.5" stroke-dasharray="3 5"/>
-                  <text x="92" y="123" font-family="'Geist Mono',monospace" font-size="10" fill="#B4182D">FESTIVAL RANTAU 2001</text>
-                  <text x="92" y="145" font-family="Manrope,sans-serif" font-weight="700" font-size="16" fill="#0B1033">North London hall</text>
-                  <text x="92" y="164" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">nasi lemak · karaoke · homemade wau</text>
-                  <circle cx="258" cy="132" r="15" fill="none" stroke="#0B1033" stroke-width="1.5"/>
-                  <text x="258" y="137" text-anchor="middle" font-family="'Geist Mono',monospace" font-size="10" fill="#0B1033">300</text>
-                </g>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-2001-festival.jpg" alt="A packed north London church hall in 2001 with a Malaysian community feast." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">2001</p>
@@ -385,20 +349,8 @@
           </article>
 
           <article class="milestone" id="year-2006" data-milestone="2006" data-reveal>
-            <div class="milestone__art art art--navy" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <g stroke="#F5C400" stroke-width="1.5" stroke-dasharray="4 6" fill="none">
-                  <path d="M120 150 Q 160 120 196 88"/><path d="M120 150 Q 150 110 138 70"/><path d="M120 150 Q 100 110 74 92"/><path d="M196 88 Q 170 70 138 70"/>
-                </g>
-                <g font-family="'Geist Mono',monospace" font-size="9" fill="#F5F6FA">
-                  <circle cx="196" cy="88" r="4" fill="#F5C400"/><text x="206" y="91">LDN</text>
-                  <circle cx="138" cy="70" r="4" fill="#F5C400"/><text x="146" y="60">MCR</text>
-                  <circle cx="74" cy="92" r="4" fill="#F5C400"/><text x="50" y="82">GLA</text>
-                  <circle cx="120" cy="150" r="4" fill="#F5C400"/><text x="130" y="154">BHM</text>
-                </g>
-                <path d="M196 120c22 2 38 18 38 38s-16 34-38 34-38-14-38-34 16-36 38-36Z" fill="none" stroke="#F5F6FA" stroke-width="1.2" opacity=".35"/>
-                <text x="180" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="26" fill="#F5C400">a network, not a club</text>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-2006-network.jpg" alt="Malaysian community organisers planning around a map in a British community hall." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">2006</p>
@@ -408,20 +360,8 @@
           </article>
 
           <article class="milestone" id="year-2012" data-milestone="2012" data-reveal>
-            <div class="milestone__art art art--linen" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <rect x="44" y="38" width="158" height="144" rx="10" fill="#F5F6FA" stroke="#0B1033" stroke-width="1.5"/>
-                <text x="60" y="62" font-family="'Geist Mono',monospace" font-size="9" fill="#B4182D">WELFARE DESK · LOG</text>
-                <g stroke="#0B1033" stroke-width="1.2" opacity=".5">
-                  <path d="M60 78h126M60 96h126M60 114h126M60 132h126M60 150h126"/>
-                </g>
-                <g fill="#0B1033"><circle cx="64" cy="87" r="2.5"/><circle cx="64" cy="105" r="2.5"/><circle cx="64" cy="123" r="2.5"/><circle cx="64" cy="141" r="2.5"/></g>
-                <path d="M252 74c-10 0-18 8-18 18 0 20 26 38 26 38s26-18 26-38c0-10-8-18-18-18Z" fill="#B4182D"/>
-                <path d="M244 88c2-4 6-5 8-2 2-3 6-2 8 2" stroke="#F5F6FA" stroke-width="2" fill="none" stroke-linecap="round"/>
-                <path d="M234 142c-10 0-16 6-16 16s6 16 16 16h26" fill="none" stroke="#0B1033" stroke-width="1.5"/>
-                <rect x="252" y="132" width="34" height="18" rx="9" fill="#F5C400"/>
-                <text x="269" y="145" text-anchor="middle" font-family="'Geist Mono',monospace" font-size="8" fill="#0B1033">24/7</text>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-2012-welfare.jpg" alt="A volunteer taking a helpline call at a community desk." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">2012</p>
@@ -437,19 +377,8 @@
           </aside>
 
           <article class="milestone" id="year-2017" data-milestone="2017" data-reveal>
-            <div class="milestone__art art art--gold" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <g transform="rotate(8 180 112)">
-                  <path d="M92 64h196a12 12 0 0 1 12 12v76a12 12 0 0 1-12 12H92a12 12 0 0 1-12-12V76a12 12 0 0 1 12-12Z" fill="#F5F6FA" stroke="#0B1033" stroke-width="1.5"/>
-                  <circle cx="104" cy="84" r="5" fill="#0B1033"/>
-                  <path d="M104 84c0 18 0 30-4 48" stroke="#0B1033" stroke-width="1.5" fill="none"/>
-                  <text x="130" y="98" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">ARRIVAL BUDDY · 2017</text>
-                  <text x="130" y="121" font-family="Manrope,sans-serif" font-weight="700" font-size="15" fill="#0B1033">Leeds → first winter</text>
-                  <text x="130" y="142" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">pairing 0412 · two students</text>
-                </g>
-                <rect x="60" y="176" width="240" height="1.5" fill="#0B1033" opacity=".4"/>
-                <text x="60" y="196" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">platform 4 · autumn</text>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-2017-arrival.jpg" alt="A new Malaysian student with a suitcase being met at a UK train station." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">2017</p>
@@ -459,26 +388,8 @@
           </article>
 
           <article class="milestone" id="year-2020" data-milestone="2020" data-reveal>
-            <div class="milestone__art art art--navy" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <g fill="#1F2760" stroke="#F5F6FA" stroke-width="1" opacity=".9">
-                  <rect x="40" y="36" width="72" height="48" rx="6"/><rect x="120" y="36" width="72" height="48" rx="6"/><rect x="200" y="36" width="72" height="48" rx="6"/>
-                  <rect x="40" y="94" width="72" height="48" rx="6"/><rect x="120" y="94" width="72" height="48" rx="6"/><rect x="200" y="94" width="72" height="48" rx="6"/>
-                  <rect x="40" y="152" width="72" height="40" rx="6"/><rect x="120" y="152" width="72" height="40" rx="6"/><rect x="200" y="152" width="72" height="40" rx="6"/>
-                </g>
-                <g fill="#F5C400">
-                  <circle cx="76" cy="56" r="9"/><circle cx="156" cy="56" r="9"/><circle cx="236" cy="56" r="9"/>
-                  <circle cx="76" cy="114" r="9"/><circle cx="156" cy="114" r="9"/><circle cx="236" cy="114" r="9"/>
-                  <circle cx="76" cy="168" r="9"/><circle cx="156" cy="168" r="9"/>
-                </g>
-                <g stroke="#0B1033" stroke-width="1.4" fill="none">
-                  <path d="M70 64c4 4 8 4 12 0M150 64c4 4 8 4 12 0M230 64c4 4 8 4 12 0"/>
-                </g>
-                <rect x="286" y="94" width="46" height="48" rx="6" fill="#B4182D"/>
-                <text x="309" y="117" text-anchor="middle" font-family="'Geist Mono',monospace" font-size="12" fill="#F5F6FA">9k</text>
-                <text x="309" y="130" text-anchor="middle" font-family="'Geist Mono',monospace" font-size="7" fill="#F5F6FA">watching</text>
-                <text x="40" y="208" font-family="Manrope,sans-serif" font-weight="700" font-size="15" fill="#F5F6FA">Malam Rantau, from the living room</text>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-2020-home.jpg" alt="A cosy living room with a laptop showing a virtual Malaysian gathering." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">2020</p>
@@ -488,20 +399,8 @@
           </article>
 
           <article class="milestone" id="year-2023" data-milestone="2023" data-reveal>
-            <div class="milestone__art art art--crimson" aria-hidden="true">
-              <svg viewBox="0 0 360 220">
-                <path d="M0 176h360v44H0Z" fill="#0B1033" opacity=".18"/>
-                <path d="M58 150l40-58 40 58Z" fill="#F5F6FA"/>
-                <path d="M126 150l34-48 34 48Z" fill="#F5C400"/>
-                <path d="M208 150l30-44 30 44Z" fill="#F5F6FA"/>
-                <path d="M66 92h64M134 102h52M216 106h44" stroke="#0B1033" stroke-width="1.5"/>
-                <path d="M30 66c60 26 120 26 180 0 40-18 80-18 120 0" fill="none" stroke="#F5C400" stroke-width="1.5"/>
-                <g fill="#F5C400"><circle cx="60" cy="80" r="3"/><circle cx="110" cy="88" r="3"/><circle cx="160" cy="84" r="3"/><circle cx="210" cy="72" r="3"/><circle cx="260" cy="62" r="3"/><circle cx="310" cy="60" r="3"/></g>
-                <g fill="#0B1033" opacity=".55">
-                  <circle cx="70" cy="170" r="5"/><circle cx="86" cy="176" r="5"/><circle cx="104" cy="168" r="5"/><circle cx="122" cy="176" r="5"/><circle cx="140" cy="170" r="5"/><circle cx="160" cy="176" r="5"/><circle cx="180" cy="169" r="5"/><circle cx="200" cy="176" r="5"/><circle cx="220" cy="170" r="5"/><circle cx="240" cy="177" r="5"/><circle cx="260" cy="170" r="5"/><circle cx="280" cy="176" r="5"/>
-                </g>
-                <text x="286" y="134" text-anchor="end" font-family="Manrope,sans-serif" font-weight="700" font-size="34" fill="#0B1033">6,000</text>
-              </svg>
+            <div class="milestone__art art">
+              <img src="assets/images/history-2023-field.jpg" alt="A crowded Malaysian food festival under string lights in a London park." width="1600" height="1067" loading="lazy" decoding="async">
             </div>
             <div class="milestone__body">
               <p class="milestone__year">2023</p>
@@ -528,8 +427,8 @@
                 <g fill="none" stroke="#B4182D" stroke-width="1.2" opacity=".6">
                   <path d="M60 70l52 34M170 52l40 42M280 58l-24 54M72 150l68 32M184 146l60 24M282 148l48 32"/>
                 </g>
-                <text x="30" y="212" font-family="Manrope,sans-serif" font-weight="700" font-size="30" fill="#B4182D">42</text>
-                <text x="78" y="211" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">associations · 7 chapters</text>
+                <text x="30" y="198" font-family="Manrope,sans-serif" font-weight="700" font-size="30" fill="#B4182D">42</text>
+                <text x="78" y="197" font-family="'Geist Mono',monospace" font-size="9" fill="#3D4466">associations · 7 chapters</text>
               </svg>
             </div>
             <div class="milestone__body">
@@ -538,6 +437,7 @@
               <p>Rantau UK now links 42 associations in 7 regional chapters, and is building a new website to welcome the next generation of anak rantau.</p>
             </div>
           </article>
+          <p class="history__note">Images are AI-generated depictions of fictional people and events. The 2026 network diagram is an illustration. All names, places and details are invented.</p>
         </div>
       </div>
     </div>

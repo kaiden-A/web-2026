@@ -6,7 +6,7 @@
 
 **A table laid for everyone.** The page is a long communal table: warm cream linen, coral serving dishes, mustard light, mint tiled walls and a midnight-blue evening. It keeps Rantau's songket grid, but the grid is now a selvedge, a dotted rule, a hand-cut paper edge and a chapter composition rather than a visible cage around every section.
 
-The redesign takes its confidence from [Giving Kitchen](https://givingkitchen.org/): one huge idea per screen, people before policy, a warm print palette, clipped ticket corners, curved paper transitions and a clear two-door header. It does not copy Giving Kitchen's photography, page architecture or brand marks. Rantau UK remains a fictional, one-page, illustrated demonstration.
+The redesign takes its confidence from [Giving Kitchen](https://givingkitchen.org/): one huge idea per screen, people before policy, a warm print palette, clipped ticket corners, curved paper transitions and a clear two-door header. It does not copy Giving Kitchen's photography, page architecture or brand marks. Rantau UK remains a fictional, one-page, hybrid photographic and illustrated demonstration.
 
 ## Palette
 
@@ -60,7 +60,7 @@ Hierarchy:
 
 - 1280px maximum, fluid 20–48px gutters, 72–120px section rhythm.
 - Chapter mastheads use a two-column editorial split: the huge label on the left, the Fraunces deck and body on the right. On mobile they stack.
-- Hero: a dark opening with a two-column editorial split. The copy carries the headline, actions and language note; the visual is a layered collage of the chapter map postcard, a mustard archive ticket and a coral `42` seal.
+- Hero: a dark opening with a two-column editorial split. The copy carries the headline, actions and language note; the visual is a photo collage (communal table, teh tarik, rainy London) above the chapter map postcard, with a coral `42` seal.
 - History: a full-width masthead, then a sticky year index beside a vertical print archive. Each milestone is an image-led spread, not a card.
 - Vision: a sky room with a midnight manifesto card and a four-cell numbered ledger.
 - Committee: a four-column portrait index (three, two, one at breakpoints) with colour-block portrait plates and editorial captions.
@@ -72,10 +72,10 @@ Hierarchy:
 ## Components
 
 - **Buttons:** uppercase 11–12px, 800 weight, 0.075em tracking, 48px minimum height, double-cut corners. Primary coral, secondary ink outline, gold on night, cream outline on night. Arrows move 3px on hover.
-- **Header:** midnight bar, coral mark, cream nav, a quiet “Join free” link and a coral “Festival tickets” button. The demo bar stays mustard.
+- **Header:** midnight bar, coral mark, cream nav, a quiet “Join free” link and a coral “Festival tickets” button. It sits at `top: 0`; the fixed demo strip was removed at the client's request and the notice now lives in the footer, menu and forms.
 - **Chapter mastheads:** label + deck + body, with a rule beneath. No small eyebrow kickers.
 - **Stats:** a mint band with four giant coral numerals, dotted dividers, short captions and two actions.
-- **History:** coral year, Fraunces title, authored illustration with a selvedge edge, and a full-width mission quote between milestones.
+- **History:** coral year, Fraunces title, an archive photograph (or the 2026 network diagram) in a cut-corner frame with a selvedge edge, and a full-width mission quote between milestones.
 - **Vision:** midnight manifesto card with a mustard label, a numbered commitment ledger and a three-column values row.
 - **Committee:** illustration plates, coral role, Fraunces name, mono route, short bio, italic pull quote, filter tags.
 - **Festival:** mustard countdown poster, coral/mustard ticket cards, cream site plan, dotted programme rows, gold actions.
@@ -92,9 +92,13 @@ Hierarchy:
 - The countdown has a pause control and a static sentence for assistive technology.
 - `prefers-reduced-motion: reduce` removes parallax, entrance transforms, collage rotation, hover lifts and countdown movement, and reveals all content immediately.
 
-## Illustration
+## Illustration and photography
 
-All portraits, archive scenes, maps and motifs remain authored vector. The hero collage is built from the existing map and a typographic archive ticket, not stock photography. Captions explicitly say “authored illustration, not a photograph” and “fictional network”. There is no AI-generated raster art, no stock portrait and no official crest, seal or real BPN UK mark.
+The build is deliberately hybrid. The hero and the 1998–2023 history archive use **ten AI-generated documentary photographs** of fictional people and events. The committee portraits, the chapter map, the festival site plan, the 2026 network diagram and all icons remain authored vector.
+
+The hero photo strip is a three-frame collage above the map postcard: the communal table, the teh tarik pour and the rainy London street. History photographs sit inside the same cut-corner frame and selvedge as the old illustrations. The history note says the images are AI-generated and the 2026 network diagram is an illustration.
+
+The remaining 17 images are specified in `IMAGE-PROMPTS.md`: eight committee portraits, two festival images, two story portraits, four involvement photographs and one 2026 group image. When they land, replace the vector fallback, keep the same frame, add the supplied alt text and label them “AI-generated image of a fictional person/place”. Do not use a real person's face, a real organisation's logo, a flag or a real venue's signage.
 
 ## Copy
 
@@ -115,13 +119,13 @@ All portraits, archive scenes, maps and motifs remain authored vector. The hero 
 
 ## Rules for future work
 
-1. Keep the demo label visible. It is part of the design system, not a footnote.
+1. Keep the demo notice visible in the footer, menu, forms and map note. It is part of the design system, not a footnote.
 2. Do not introduce official crests, the Jata Negara or real BPN UK assets.
 3. Keep the page readable without JavaScript; interactions may enhance, never gate the facts.
 4. Use the chapter masthead and the cut-corner language before adding another row of floating cards.
 5. Use one giant display moment per viewport. Do not stack two competing shouts.
 6. Keep coral for action and large numerals; use `coral-deep` for small text. Never mustard for body text on cream.
-7. Any new illustration should be authored vector in the same flat, warm, two-tone-plus-mustard language.
+7. Any new illustration should be authored vector in the same flat, warm, two-tone-plus-mustard language. Any new photograph must be AI-generated, depict fictional people/places, and carry the “AI-generated image” label.
 8. Any new form must say what it does, send nothing, and show a calm success state.
 9. Prefer paper edges, dotted rules and selvedge over generic rounded cards and drop shadows.
 10. If a section starts to feel like a dashboard, reduce it to one headline, one number or one image and let it breathe.
