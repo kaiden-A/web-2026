@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "name": "Rantau UK — fictional Malaysian diaspora network demonstration",
+  "description": "A Next.js demonstration of SEO, structured data and AI-search-readable content. Rantau UK, its people, history, venue and contact details are fictional.",
+  "url": "https://rantau-uk.example",
+  "updated": "2026-12-12",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "url": "https://rantau-uk.example/llms.txt",
+      "type": "text/plain",
+      "description": "A short, curated overview of the site for AI systems."
+    },
+    {
+      "name": "llms-full.txt",
+      "url": "https://rantau-uk.example/llms-full.txt",
+      "type": "text/plain",
+      "description": "The main site content in one Markdown file."
+    },
+    {
+      "name": "About Markdown",
+      "url": "https://rantau-uk.example/about.md",
+      "type": "text/markdown",
+      "description": "Entity facts, vision, mission and values."
+    },
+    {
+      "name": "Festival Markdown",
+      "url": "https://rantau-uk.example/festival-rantau-2027.md",
+      "type": "text/markdown",
+      "description": "Festival dates, venue, programme and notes."
+    },
+    {
+      "name": "Tickets Markdown",
+      "url": "https://rantau-uk.example/tickets.md",
+      "type": "text/markdown",
+      "description": "Ticket tiers and demo rules."
+    },
+    {
+      "name": "FAQ Markdown",
+      "url": "https://rantau-uk.example/faq.md",
+      "type": "text/markdown",
+      "description": "Direct answers about the network and the demonstration."
+    },
+    {
+      "name": "Glossary Markdown",
+      "url": "https://rantau-uk.example/glossary.md",
+      "type": "text/markdown",
+      "description": "Malay and Malaysian terms with definitions."
+    },
+    {
+      "name": "Sitemap",
+      "url": "https://rantau-uk.example/sitemap.xml",
+      "type": "application/xml",
+      "description": "Canonical indexable URLs."
+    },
+    {
+      "name": "Robots",
+      "url": "https://rantau-uk.example/robots.txt",
+      "type": "text/plain",
+      "description": "Crawler policy: search and retrieval allowed, training opted out."
+    }
+  ]
+}

@@ -120,6 +120,37 @@ The remaining 17 images are specified in `IMAGE-PROMPTS.md`: eight committee por
 - Every motion, filter, plan, map and glossary interaction has a keyboard and reduced-motion path.
 - 320px is the minimum width; no horizontal overflow.
 
+## Next.js page shells
+
+The one-page story is preserved. The topic pages reuse the same tokens and add a small set of editorial shells:
+
+- **Page hero** — midnight field, dotted texture, breadcrumbs, a mustard mono label, a Fraunces headline with one italic accent, a 62ch lede, mono metadata and two actions. Primary coral, secondary cream outline.
+- **Answer block** — a white panel with a coral left rule, a mono label and a 40–60 word direct answer. It is the first content block on topic pages.
+- **Fact grid** — four cells on a hairline grid, coral display numerals and mono labels.
+- **FAQ** — native `<details>` rows on dotted rules. The summary uses Fraunces; the answer is body copy. No JavaScript is required to read an answer.
+- **Chapter cards** — three-column cut-corner cards with a mono city label, Fraunces chapter name and an “Open chapter” arrow.
+- **Profile cards** — a portrait plate and a compact committee profile for chapter pages.
+- **Glossary grid** — two-column definition cards on a hairline grid, each with a stable anchor.
+- **Page CTA** — a paper panel with a display question and two actions, closing every topic page.
+- **Footer** — a fourth “More” column for topic pages, accessibility and the AI-readable files. The demo notice remains in the brand column.
+
+## SEO and AI-search surfaces
+
+These are part of the design system, not an afterthought:
+
+- Every page has one `h1`, a unique title, a canonical URL and a description that says what the page is for.
+- The structured data is generated from the same data as the visible page. FAQ answers in JSON-LD are the same strings as the visible answers.
+- `llms.txt`, `llms-full.txt` and the `.md` mirrors use the site's own voice and facts; they are not a separate marketing surface.
+- The visible “Demo content — fictional organisation” label, the sample contact details and the fictional venue are repeated in metadata and schema descriptions.
+- Discovery files are linked from the footer so people and agents can find them without guessing a path.
+
+## Contrast repairs
+
+The axe pass found two marginal cases in the original palette. They are fixed in `pages.css`, not by changing the tokens:
+
+- The venue note on the night panel uses 0.55 cream instead of 0.50.
+- The feature ticket card uses `--coral-deep` with cream labels, so the small label passes 4.5:1.
+
 ## Rules for future work
 
 1. Keep the demo notice visible in the footer, menu, forms and map note. It is part of the design system, not a footnote.
@@ -132,3 +163,7 @@ The remaining 17 images are specified in `IMAGE-PROMPTS.md`: eight committee por
 8. Any new form must say what it does, send nothing, and show a calm success state.
 9. Prefer paper edges, dotted rules and selvedge over generic rounded cards and drop shadows.
 10. If a section starts to feel like a dashboard, reduce it to one headline, one number or one image and let it breathe.
+11. Indexing is opt-in. Keep the `SITE_INDEXABLE` guard and repeat the fictional-demo label in titles, descriptions and schema descriptions.
+12. Give each fact family one owning page. If a page summarises another, link to the owner instead of duplicating the full fact set.
+13. When you add a page or a fact family, update the sitemap, the Markdown generators and `llms.txt` in the same change.
+14. Do not write separate content “for AI”, invent third-party authority or add schema that the visible page does not support.

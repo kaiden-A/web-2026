@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rantau UK">
+  <rect width="64" height="64" rx="16" fill="#C8471F"/>
+  <path d="M20 17A21 21 0 1 0 46 47A17 17 0 1 1 20 17Z" fill="#EFB13C"/>
+  <path d="M48 7l2.6 6.4L57 16l-6.4 2.6L48 25l-2.6-6.4L39 16l6.4-2.6Z" fill="#FFF8EC"/>
+  <path d="M28 53c4.2 2.2 9.2 1.9 13-.9" fill="none" stroke="#EFB13C" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
