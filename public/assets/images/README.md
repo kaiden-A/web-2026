@@ -1,6 +1,6 @@
 ﻿# Image assets
 
-This folder is ready for the 27 generated photographs specified in `../../../IMAGE-PROMPTS.md`.
+All 27 AI-generated photographs of fictional people and places are integrated. Alt text, captions and intrinsic dimensions live in `src/data/images.ts`.
 
 ## Naming
 
@@ -15,20 +15,15 @@ This folder is ready for the 27 generated photographs specified in `../../../IMA
 
 ## Integration rules
 
-1. Export at 2Ã— the largest CSS size.
-2. Prefer WebP or high-quality JPEG, under 350 KB per image where possible.
-3. Use explicit `width` and `height` to prevent layout shift.
-4. `loading="lazy"` for everything below the hero; eager for the hero image.
-5. Keep the existing cut-corner frames and selvedge edges; the image replaces only the vector scene inside the frame.
-6. Use the alt text supplied in `IMAGE-PROMPTS.md`.
-7. Change the caption from â€œauthored illustrationâ€ to â€œAI-generated image of a fictional person/placeâ€.
+1. Export at 2x the largest CSS size.
+2. Use high-quality JPEG under 350 KB per image where possible.
+3. Keep explicit `width` and `height` to prevent layout shift.
+4. Use `loading="lazy"` for everything below the hero; eager for the hero image.
+5. Keep the cut-corner frames and selvedge edges; the image replaces only the artwork inside the frame.
+6. Keep alt text and captions in `src/data/images.ts`.
+7. Label every image as "AI-generated image of a fictional person/place".
 8. Do not use a real person's face, a real organisation's logo, a flag or a real venue's signage.
 
 ## Status
 
-**Integrated (10):** `hero-communal-table.jpg`, `hero-teh-tarik.jpg`, `hero-london-rain.jpg`, `history-1998-bloomsbury.jpg`, `history-2001-festival.jpg`, `history-2006-network.jpg`, `history-2012-welfare.jpg`, `history-2017-arrival.jpg`, `history-2020-home.jpg`, `history-2023-field.jpg`.
-
-**Pending (17):** all eight committee portraits, both festival images, both story portraits, all four involvement images and `history-2026-associations.jpg`. The 2026 network diagram is currently an authored illustration.
-
-The original supplied JPGs are preserved outside the shipped asset folder at `.shots/user-originals/`.
-
+**Integrated (27 of 27).** The original supplied JPGs are preserved outside the shipped asset folder at `.shots/user-originals/`.

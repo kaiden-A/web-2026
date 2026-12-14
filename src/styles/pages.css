@@ -362,8 +362,9 @@
 /* Member profile page ----------------------------------------------------- */
 .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
 .profile-card { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 18px; padding: 18px; border: 1px solid var(--line); background: var(--white); }
-.profile-card__portrait { overflow: hidden; background: var(--paper-2); }
-.profile-card__portrait svg { display: block; width: 100%; height: auto; }
+.profile-card__portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
+.profile-card__portrait svg,
+.profile-card__portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .profile-card__role { color: var(--coral-deep); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
 .profile-card__name { margin-top: 4px; color: var(--ink); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
 .profile-card__meta { margin-top: 5px; color: var(--ink-3); font-family: var(--font-mono); font-size: 9px; line-height: 1.5; }

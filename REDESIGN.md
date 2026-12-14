@@ -52,7 +52,7 @@ Keep these:
 - The **woven-grid idea** and songket/batik world.
 - The **one-page architecture** that lets a reviewer find every required section quickly.
 - The **real interactions**: chapter explorer, committee filter, history rail, countdown, site-plan day/night toggle, programme tabs, weekend plan, demo forms, glossary.
-- The **authored vector portraits** and the original archive scenes - distinctive and honest. The archive scenes have since been replaced by ten AI-generated photographs; the portraits remain vector.
+- The **original archive scenes and vector portraits** - distinctive and honest. Both have since been replaced by AI-generated photographs of fictional people and places.
 - The **accessibility work**: semantics, focus, dialogs, reduced motion.
 - The **copy voice**: warm, specific, a little playful, never bureaucratic.
 
@@ -186,7 +186,7 @@ Hierarchy:
 - Role becomes coral uppercase; name becomes Fraunces; route stays mono.
 - The pull quote becomes italic serif, set off by a mustard rule.
 - Filter chips become square-cut tags; selected state uses ink fill and a coral dot.
-- Keep an honesty note. It now says the archive images are AI-generated, the 2026 network diagram is an illustration, and all people/places are fictional.
+- Keep an honesty note. It now says the photographs are AI-generated and all people and places are fictional.
 
 ### Festival chapter
 
@@ -240,7 +240,7 @@ Hierarchy:
 - `404.html`: new layout and shared styles.
 - `DESIGN.md`, `PRODUCT.md`, `README.md`: updated to describe the new system and the reason for the change.
 
-No build step, no backend and no new dependencies. Ten of the 27 image slots are integrated (three hero, seven history); the remaining 17 keep their vector fallbacks. The prompts for the whole set are in `IMAGE-PROMPTS.md`. The demo notice stays visible in the footer, menu, forms and map note.
+No build step, no backend and no new dependencies. All 27 image slots are integrated: three hero, eight history, eight committee, two festival, two story and four involvement photographs. The demo notice stays visible in the footer, menu, forms and map note.
 
 ---
 

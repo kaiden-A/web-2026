@@ -1,5 +1,7 @@
 import { ModalButton } from "@/components/site/modal-button";
+import { PhotoButton } from "@/components/site/photo-dialog";
 import { Icon } from "@/components/ui/icon";
+import { involvedPhotos } from "@/data/images";
 
 export function Involved() {
   return (
@@ -27,9 +29,16 @@ export function Involved() {
 
         <div className="involved-grid">
           <article className="involve-card">
-            <span className="involve-card__icon">
-              <Icon name="i-users" />
-            </span>
+            <div className="involve-card__media">
+              <PhotoButton
+                {...involvedPhotos.member}
+                sizes="(max-width: 720px) 100vw, 42vw"
+                loading="lazy"
+              />
+              <span className="involve-card__icon" aria-hidden="true">
+                <Icon name="i-users" />
+              </span>
+            </div>
             <h3>Become a member</h3>
             <p>Free. Event updates and access to the welfare helpline.</p>
             <ModalButton className="text-link" panel="join">
@@ -37,9 +46,16 @@ export function Involved() {
             </ModalButton>
           </article>
           <article className="involve-card">
-            <span className="involve-card__icon">
-              <Icon name="i-hand-heart" />
-            </span>
+            <div className="involve-card__media">
+              <PhotoButton
+                {...involvedPhotos.volunteer}
+                sizes="(max-width: 720px) 100vw, 42vw"
+                loading="lazy"
+              />
+              <span className="involve-card__icon" aria-hidden="true">
+                <Icon name="i-hand-heart" />
+              </span>
+            </div>
             <h3>Volunteer</h3>
             <p>
               Help at the festival, mentor a student or join the helpline rota.
@@ -53,9 +69,16 @@ export function Involved() {
             </ModalButton>
           </article>
           <article className="involve-card">
-            <span className="involve-card__icon">
-              <Icon name="i-link" />
-            </span>
+            <div className="involve-card__media">
+              <PhotoButton
+                {...involvedPhotos.affiliate}
+                sizes="(max-width: 720px) 100vw, 42vw"
+                loading="lazy"
+              />
+              <span className="involve-card__icon" aria-hidden="true">
+                <Icon name="i-link" />
+              </span>
+            </div>
             <h3>Affiliate your association</h3>
             <p>Campus or regional group? Join the network.</p>
             <ModalButton
@@ -67,9 +90,16 @@ export function Involved() {
             </ModalButton>
           </article>
           <article className="involve-card">
-            <span className="involve-card__icon">
-              <Icon name="i-sparkle" />
-            </span>
+            <div className="involve-card__media">
+              <PhotoButton
+                {...involvedPhotos.partner}
+                sizes="(max-width: 720px) 100vw, 42vw"
+                loading="lazy"
+              />
+              <span className="involve-card__icon" aria-hidden="true">
+                <Icon name="i-sparkle" />
+              </span>
+            </div>
             <h3>Partner with us</h3>
             <p>Sponsor the festival or a community programme.</p>
             <ModalButton

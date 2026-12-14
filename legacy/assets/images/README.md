@@ -1,6 +1,6 @@
 # Image assets
 
-This folder is ready for the 27 generated photographs specified in `../../IMAGE-PROMPTS.md`.
+This folder follows the 27-photo naming scheme used by the main app.
 
 ## Naming
 
@@ -20,7 +20,7 @@ This folder is ready for the 27 generated photographs specified in `../../IMAGE-
 3. Use explicit `width` and `height` to prevent layout shift.
 4. `loading="lazy"` for everything below the hero; eager for the hero image.
 5. Keep the existing cut-corner frames and selvedge edges; the image replaces only the vector scene inside the frame.
-6. Use the alt text supplied in `IMAGE-PROMPTS.md`.
+6. Use the alt text defined alongside each slot in the main app.
 7. Change the caption from “authored illustration” to “AI-generated image of a fictional person/place”.
 8. Do not use a real person's face, a real organisation's logo, a flag or a real venue's signage.
 

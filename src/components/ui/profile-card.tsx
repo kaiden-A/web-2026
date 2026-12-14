@@ -1,26 +1,21 @@
+import { PhotoButton } from "@/components/site/photo-dialog";
 import type { CommitteeMember } from "@/data/content";
-import { portraits } from "@/data/svg";
-
-const portraitForName: Record<string, string> = {
-  "Haris Iskandar": "haris",
-  "Tan Mei Ling": "meiLing",
-  "Kavitha Ramasamy": "kavitha",
-  "Adam Zulkifli": "adam",
-  "Siti Hajar Kamal": "sitiHajar",
-  "Daniel Wong Jun Hao": "daniel",
-  "Arvin Raj Selvam": "arvin",
-  "Jessica Anak Linggi": "jessica",
-};
+import { committeePhotos } from "@/data/images";
 
 export function ProfileCard({ member }: { member: CommitteeMember }) {
+  const photo = committeePhotos[member.name];
+
   return (
     <article className="profile-card">
-      <div
-        className="profile-card__portrait"
-        dangerouslySetInnerHTML={{
-          __html: portraits[portraitForName[member.name]] ?? "",
-        }}
-      />
+      <div className="profile-card__portrait">
+        {photo ? (
+          <PhotoButton
+            {...photo}
+            sizes="(max-width: 700px) 30vw, 160px"
+            loading="lazy"
+          />
+        ) : null}
+      </div>
       <div>
         <p className="profile-card__role">{member.role}</p>
         <h3 className="profile-card__name">{member.name}</h3>

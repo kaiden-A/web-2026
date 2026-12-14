@@ -540,8 +540,10 @@
 .member:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 .member[hidden] { display: none; }
 .member__portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
-.member__portrait svg { width: 100%; height: 100%; transition: transform 600ms var(--ease); }
-.member:hover .member__portrait svg { transform: scale(1.03); }
+.member__portrait svg,
+.member__portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.member:hover .member__portrait svg,
+.member:hover .member__portrait img { transform: scale(1.03); }
 .member__place {
   position: absolute;
   left: 10px;

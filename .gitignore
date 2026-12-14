@@ -30,3 +30,6 @@ yarn-error.log*
 # local review captures
 .shots/next/
 
+# newly supplied source originals (kept locally, not shipped)
+.shots/user-originals/remaining-*/
+

@@ -10,6 +10,7 @@ import {
   TicketsGrid,
 } from "@/components/sections/festival-section";
 import { Countdown } from "@/components/sections/countdown";
+import { FestivalGallery } from "@/components/sections/festival-gallery";
 import { VenueExperience } from "@/components/sections/venue-experience";
 import { ModalButton } from "@/components/site/modal-button";
 import { AnswerBlock, Updated } from "@/components/ui/answer-block";
@@ -152,6 +153,7 @@ export default function FestivalPage() {
               &apos;26 hackathon.
             </p>
             <FestivalStats />
+            <FestivalGallery />
             <VenueExperience />
             <FestivalPlanProvider>
               <ProgrammeStatic days={event.programme} />

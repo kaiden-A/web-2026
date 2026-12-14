@@ -163,9 +163,9 @@ The Playwright suite has **57 tests** covering routes, 404 status, metadata, JSO
 
 ## Images and credits
 
-- Ten AI-generated documentary photographs of fictional people and events are integrated: three hero images and seven history images. They live in `public/assets/images/`.
-- Committee portraits, the UK chapter map, the festival site plan and the 2026 network diagram are authored SVG.
-- The remaining 17 image slots are specified in `IMAGE-PROMPTS.md`. The original static build is preserved in `legacy/` for comparison.
+- All 27 AI-generated documentary photographs of fictional people and places are integrated: three hero images, eight history images, eight committee portraits, two festival images, two story portraits and four involvement photographs. They live in `public/assets/images/`, with alt text, captions and dimensions in `src/data/images.ts`.
+- The brand marks, UK chapter map, festival site plan and icons remain authored SVG.
+- The original static build is preserved in `legacy/` for comparison.
 - Icons: [Phosphor Icons](https://phosphoricons.com/) (MIT), inlined as an SVG sprite.
 - Type: Fraunces, Manrope and Geist Mono (SIL Open Font License), self-hosted through `next/font`.
 - The UK outline is derived from Natural Earth 1:50m Admin 0 countries (public domain), simplified for the chapter illustration.

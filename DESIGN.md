@@ -75,7 +75,7 @@ Hierarchy:
 - **Header:** midnight bar, coral mark, cream nav, a quiet “Join free” link and a coral “Festival tickets” button. It sits at `top: 0`; the fixed demo strip was removed at the client's request and the notice now lives in the footer, menu and forms.
 - **Chapter mastheads:** label + deck + body, with a rule beneath. No small eyebrow kickers.
 - **Stats:** a mint band with four giant coral numerals, dotted dividers, short captions and two actions.
-- **History:** coral year, Fraunces title, an archive photograph (or the 2026 network diagram) in a cut-corner frame with a selvedge edge, and a full-width mission quote between milestones.
+- **History:** coral year, Fraunces title, an archive photograph in a cut-corner frame with a selvedge edge, and a full-width mission quote between milestones.
 - **Vision:** midnight manifesto card with a mustard label, a numbered commitment ledger and a three-column values row.
 - **Committee:** illustration plates, coral role, Fraunces name, mono route, short bio, italic pull quote, filter tags.
 - **Festival:** mustard countdown poster, coral/mustard ticket cards, cream site plan, dotted programme rows, gold actions.
@@ -97,11 +97,11 @@ Hierarchy:
 
 ## Illustration and photography
 
-The build is deliberately hybrid. The hero and the 1998–2023 history archive use **ten AI-generated documentary photographs** of fictional people and events. The committee portraits, the chapter map, the festival site plan, the 2026 network diagram and all icons remain authored vector.
+The build is deliberately hybrid. **All 27 image slots use AI-generated documentary photographs** of fictional people and places: three hero images, eight history photographs, eight committee portraits, two festival photographs, two story portraits and four involvement photographs. The chapter map, festival site plan, brand marks and icons remain authored vector.
 
-The hero photo strip is a three-frame collage above the map postcard: the communal table, the teh tarik pour and the rainy London street. History photographs sit inside the same cut-corner frame and selvedge as the old illustrations. The history note says the images are AI-generated and the 2026 network diagram is an illustration.
+The hero photo strip is a three-frame collage above the map postcard: the communal table, the teh tarik pour and the rainy London street. History photographs sit inside the same cut-corner frame and selvedge as the old illustrations. Committee portraits replace the vector plates, story portraits sit inside the voice cards, involvement cards carry a photographic banner, and the festival adds a night-market and satay pair. The history and committee notes say the images are AI-generated depictions of fictional people.
 
-The remaining 17 images are specified in `IMAGE-PROMPTS.md`: eight committee portraits, two festival images, two story portraits, four involvement photographs and one 2026 group image. When they land, replace the vector fallback, keep the same frame, add the supplied alt text and label them “AI-generated image of a fictional person/place”. Do not use a real person's face, a real organisation's logo, a flag or a real venue's signage.
+Alt text, captions and intrinsic dimensions live in `src/data/images.ts`. Do not use a real person's face, a real organisation's logo, a flag or a real venue's signage.
 
 ## Copy
 

@@ -1,4 +1,5 @@
 import { Countdown } from "@/components/sections/countdown";
+import { FestivalGallery } from "@/components/sections/festival-gallery";
 import {
   FestivalPlanProvider,
   ProgrammeTabs,
@@ -154,6 +155,7 @@ export function FestivalSection() {
       <div className="wrap">
         <FestivalHead />
         <FestivalStats />
+        <FestivalGallery />
         <VenueExperience />
         <FestivalPlanProvider>
           <ProgrammeTabs days={content.flagship_event.programme} />

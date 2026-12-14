@@ -86,8 +86,8 @@ export function CommitteeFilter({
         {children}
       </div>
       <p className="committee__note">
-        Portraits are illustrations, not photographs. All names and biographies
-        are fictional demo content.
+        Portraits are AI-generated images of fictional people. All names and
+        biographies are fictional demo content.
       </p>
     </>
   );

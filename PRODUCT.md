@@ -24,7 +24,7 @@ Success means a first-time visitor understands who Rantau UK is, sees the networ
 
 The network is presented as a table laid for everyone: warm cream, coral, mustard and midnight blue, with the songket thread running through every chapter. Seven UK chapters, 42 associations and eight committee members are not a directory; they are one continuous story from the six students in Bloomsbury in 1998 to Festival Rantau 2027 at Riverside Fields. The festival chapter shifts from daylight linen to a Pasar Malam night market, making the event feel like a place rather than a listing.
 
-The visual direction is inspired by Giving Kitchen's editorial warmth: one huge idea per screen, people before policy, a print-like palette, clipped ticket corners, curved paper transitions and a clear two-door header. Rantau UK pairs ten AI-generated photographs with its authored illustrations, one-page architecture and visible demo honesty.
+The visual direction is inspired by Giving Kitchen's editorial warmth: one huge idea per screen, people before policy, a print-like palette, clipped ticket corners, curved paper transitions and a clear two-door header. Rantau UK pairs 27 AI-generated photographs with its authored illustrations, one-page architecture and visible demo honesty.
 
 The technical direction is a Next.js App Router application with a deliberate SEO and AI-search layer: answer-first content, route-level metadata, JSON-LD, a generated sitemap, a documented crawler policy, Markdown mirrors and `llms.txt`. The site is indexable only when `SITE_INDEXABLE=true`; every page still says it is a fictional demonstration.
 
@@ -57,15 +57,15 @@ The technical direction is a Next.js App Router application with a deliberate SE
 - Voice: warm, welcoming, proudly Malaysian, a little playful, never bureaucratic. English with Malay words used naturally.
 - Visual commitments: songket and batik geometry, the wau, the hibiscus, kampung roofs and a restrained use of the Jalur Gemilang palette. Never official crests, seals or stereotypes.
 - Editorial commitments: Fraunces display serif against Manrope's plainspoken sans; coral for action and large numerals; mustard for thread and lanterns; mint and sky for rooms of proof; two opposite cut corners; paper-wave transitions; a selvedge ribbon instead of generic borders.
-- Imagery is a hybrid. The hero and the 1998â€“2023 history archive use ten AI-generated documentary images of fictional people and events. The committee portraits, chapter map, festival site plan and 2026 network diagram remain authored illustrations. Every AI image is labelled as such; no real person or event is depicted.
+- Imagery is a hybrid. The hero, 1998–2026 history archive, committee, stories, festival and involvement sections use 27 AI-generated documentary photographs of fictional people and places. The chapter map, festival site plan, brand marks and icons remain authored illustrations. Every AI image is labelled as such; no real person or event is depicted.
 - Motifs are woven, never pasted on: the page is structured as a loom grid, and the festival becomes a night market.
 
 ## Evidence on Hand
 
 - `content.json` is the complete supplied brief (version 2.1, 26 Nov 2026) and the source of truth for every factual claim.
-- No real photography, press, testimonials, logos or customer evidence exists. The ten archive photographs are AI-generated depictions of fictional people; the committee portraits and the 2026 network diagram are labelled illustrations.
+- No real photography, press, testimonials, logos or customer evidence exists. All 27 photographs are AI-generated depictions of fictional people and places, and every slot carries the disclosure.
 - The demo notice, fictional venue note and sample contact notes are part of the evidence, not decoration.
-- The image phase is partially delivered: 10 of 27 images are integrated. The remaining 17 slots â€” committee portraits, festival images, stories and involvement â€” still use vector fallbacks. `IMAGE-PROMPTS.md` defines every slot, prompt, filename and ratio.
+- The image phase is complete: 27 of 27 images are integrated across the hero, history, committee, festival, stories and involvement sections, with alt text, captions and dimensions in `src/data/images.ts`.
 - The SEO/AEO layer is implemented and tested: 57 Playwright tests, axe scans and a static build with 30 generated pages.
 
 ## Product Principles
