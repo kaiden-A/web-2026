@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pages } from "@/data/pages";
 import {
   isIndexable,
   siteDescription,
@@ -8,13 +9,14 @@ import {
 } from "@/data/site";
 
 export const absoluteUrl = (path: string) =>
-  `${siteUrl}${path === "/" ? "" : path}`;
+  path.startsWith("http")
+    ? path
+    : `${siteUrl}${path === "/" ? "" : path}`;
 
 interface PageMetadataOptions {
   title: string;
   description: string;
   path: string;
-  keywords?: string[];
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
@@ -28,7 +30,6 @@ export function pageMetadata({
   title,
   description,
   path,
-  keywords,
   image = "/assets/og.png",
   imageAlt = "Rantau UK — a fictional Malaysian diaspora network in Britain.",
   type = "website",
@@ -38,14 +39,18 @@ export function pageMetadata({
   noindex = false,
 }: PageMetadataOptions): Metadata {
   const index = isIndexable && !noindex;
-  const images = [{ url: image, width: 1200, height: 630, alt: imageAlt }];
+  const imageUrl = absoluteUrl(image);
+  const images = [{ url: imageUrl, width: 1200, height: 630, alt: imageAlt }];
 
   return {
     title: { absolute: title },
     description,
-    keywords,
     alternates: {
       canonical: path,
+      languages: {
+        "en-GB": absoluteUrl(path),
+        "x-default": absoluteUrl(path),
+      },
       ...(markdown
         ? { types: { "text/markdown": markdown } as Record<string, string> }
         : {}),
@@ -66,7 +71,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [imageUrl],
     },
     robots: index
       ? {
@@ -89,11 +94,18 @@ export function pageMetadata({
   };
 }
 
+const defaultImage = {
+  url: absoluteUrl("/assets/og.png"),
+  width: 1200,
+  height: 630,
+  alt: "Rantau UK — Far from home, close at heart. Demo content — fictional organisation.",
+};
+
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Malaysian diaspora network (fictional demo)`,
-    template: `%s — ${siteName}`,
+    default: pages.home.title,
+    template: `%s | ${siteName}`,
   },
   description: siteDescription,
   applicationName: siteName,
@@ -103,6 +115,10 @@ export const defaultMetadata: Metadata = {
   category: "community",
   alternates: {
     canonical: "/",
+    languages: {
+      "en-GB": siteUrl,
+      "x-default": siteUrl,
+    },
     types: { "text/markdown": "/about.md" },
   },
   openGraph: {
@@ -110,22 +126,15 @@ export const defaultMetadata: Metadata = {
     locale: siteLocale,
     url: siteUrl,
     siteName,
-    title: `${siteName} — Malaysian diaspora network (fictional demo)`,
+    title: pages.home.title,
     description: siteDescription,
-    images: [
-      {
-        url: "/assets/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Rantau UK — Far from home, close at heart. Demo content — fictional organisation.",
-      },
-    ],
+    images: [defaultImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — Malaysian diaspora network (fictional demo)`,
+    title: pages.home.title,
     description: siteDescription,
-    images: ["/assets/og.png"],
+    images: [defaultImage.url],
   },
   icons: {
     icon: [{ url: "/assets/favicon.svg", type: "image/svg+xml" }],

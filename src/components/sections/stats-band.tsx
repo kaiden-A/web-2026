@@ -42,8 +42,8 @@ export function StatsBand() {
           </div>
         </dl>
         <div className="stats-band__actions">
-          <Link className="btn btn--primary" href="/#history">
-            Read our story
+          <Link className="btn btn--primary" href="/history">
+            Read the full history
           </Link>
           <Link className="text-link" href="/#vision">
             Why we exist <Icon name="i-arrow-right" />

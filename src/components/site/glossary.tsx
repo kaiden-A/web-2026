@@ -116,7 +116,9 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
             : undefined
         }
       >
-        <p className="glossary-pop__term">{state?.term ?? "merantau"}</p>
+        <p className="glossary-pop__term" lang="ms">
+          {state?.term ?? "merantau"}
+        </p>
         <p className="glossary-pop__def">{state?.definition ?? ""}</p>
         <button
           className="glossary-pop__close"
@@ -148,6 +150,7 @@ export function Gloss({
       className="gloss"
       type="button"
       ref={ref}
+      lang="ms"
       data-term={term}
       data-def={definition}
       onClick={(event) => {

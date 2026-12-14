@@ -19,6 +19,7 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { content } from "@/data/content";
 import { faqs } from "@/data/faq";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -37,19 +38,10 @@ const festivalDescription =
   "Festival Rantau 2027 is the 27th edition of a fictional two-day Malaysian festival at Riverside Fields, London. It runs Saturday 12 and Sunday 13 June 2027, 11:00–21:00 UK time, with food stalls, performances, a kids' zone, talks and a pasar malam. The venue is invented for the WEB '26 hackathon.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Festival Rantau 2027 — dates, tickets and programme",
-  description:
-    "Festival Rantau 2027 is a fictional two-day Malaysian festival at Riverside Fields, London, on 12–13 June 2027. See the programme, ticket tiers, venue plan and FAQ.",
-  path: "/festival-rantau-2027",
-  keywords: [
-    "Festival Rantau 2027",
-    "Malaysian festival London",
-    "Riverside Fields",
-    "Malaysian food festival",
-    "pasar malam London",
-    "fictional festival demo",
-  ],
-  markdown: "/festival-rantau-2027.md",
+  title: pages.festival.title,
+  description: pages.festival.description,
+  path: pages.festival.path,
+  markdown: pages.festival.markdown,
 });
 
 export default function FestivalPage() {
@@ -158,7 +150,7 @@ export default function FestivalPage() {
             <FestivalPlanProvider>
               <ProgrammeStatic days={event.programme} />
             </FestivalPlanProvider>
-            <TicketsGrid />
+            <TicketsGrid showPageLink />
           </div>
         </section>
 

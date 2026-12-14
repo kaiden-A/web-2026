@@ -49,7 +49,7 @@ export function Hero() {
             <div className="etymology__rule" aria-hidden="true" />
             <div>
               <p className="etymology__label">
-                anak rantau <span>noun</span>
+                <span lang="ms">anak rantau</span> <span>noun</span>
               </p>
               <p className="etymology__body">
                 To{" "}

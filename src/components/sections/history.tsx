@@ -1,10 +1,11 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import { PhotoButton } from "@/components/site/photo-dialog";
 import { HistorySection } from "@/components/sections/history-section";
 import { content } from "@/data/content";
 import { historyPhotos } from "@/data/images";
 
-export function History() {
+export function History({ showPageLink = false }: { showPageLink?: boolean }) {
   const milestones = content.history.milestones;
 
   return (
@@ -58,7 +59,12 @@ export function History() {
       })}
       <p className="history__note">
         Images are AI-generated depictions of fictional people and events. All
-        names, places and details are invented.
+        names, places and details are invented.{" "}
+        {showPageLink ? (
+          <Link className="text-link" href="/history">
+            Read the full Rantau UK history
+          </Link>
+        ) : null}
       </p>
     </HistorySection>
   );

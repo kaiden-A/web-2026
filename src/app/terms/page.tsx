@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { AnswerBlock, Updated } from "@/components/ui/answer-block";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -12,11 +13,9 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Terms (demo) — Rantau UK",
-  description:
-    "Terms for the fictional Rantau UK demonstration: no real tickets, payments, services or advice. The organisation, venue and people are invented for the WEB '26 hackathon.",
-  path: "/terms",
-  keywords: ["Rantau UK terms", "demo terms", "fictional organisation"],
+  title: pages.terms.title,
+  description: pages.terms.description,
+  path: pages.terms.path,
 });
 
 export default function TermsPage() {

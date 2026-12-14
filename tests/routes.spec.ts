@@ -3,12 +3,15 @@ import { chapters } from "../src/data/chapters";
 
 const routes = [
   { path: "/", name: "home" },
+  { path: "/history", name: "history" },
   { path: "/festival-rantau-2027", name: "festival" },
+  { path: "/tickets", name: "tickets" },
   { path: "/chapters", name: "chapters index" },
   ...chapters.map((chapter) => ({
     path: `/chapters/${chapter.slug}`,
     name: `${chapter.name} chapter`,
   })),
+  { path: "/committee", name: "committee" },
   { path: "/faq", name: "faq" },
   { path: "/glossary", name: "glossary" },
   { path: "/contact", name: "contact" },
@@ -100,9 +103,12 @@ test.describe("discovery files", () => {
     expect(text).toContain("OAI-SearchBot");
     expect(text).toContain("PerplexityBot");
     expect(text).toContain("Claude-SearchBot");
+    expect(text).toContain("Applebot-Extended");
+    expect(text).toContain("Bytespider");
     expect(text).toContain("GPTBot");
     expect(text).toContain("Disallow: /");
     expect(text).toContain("Sitemap:");
+    expect(text).not.toContain("rantau-uk.example");
   });
 
   test("sitemap.xml lists every indexable route", async ({ request }) => {
@@ -128,8 +134,11 @@ test.describe("discovery files", () => {
   test("markdown mirrors return text/markdown", async ({ request }) => {
     for (const path of [
       "/about.md",
+      "/history.md",
       "/festival-rantau-2027.md",
       "/tickets.md",
+      "/committee.md",
+      "/chapters.md",
       "/faq.md",
       "/glossary.md",
     ]) {

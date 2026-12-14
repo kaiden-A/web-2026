@@ -3,9 +3,12 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   { path: "/", name: "home" },
+  { path: "/history", name: "history" },
   { path: "/festival-rantau-2027", name: "festival" },
+  { path: "/tickets", name: "tickets" },
   { path: "/chapters", name: "chapters" },
   { path: "/chapters/midlands", name: "chapter" },
+  { path: "/committee", name: "committee" },
   { path: "/faq", name: "faq" },
   { path: "/glossary", name: "glossary" },
   { path: "/contact", name: "contact" },

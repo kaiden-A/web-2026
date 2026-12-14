@@ -22,7 +22,7 @@ export default defineConfig({
         reuseExistingServer: true,
         timeout: 120_000,
         env: {
-          SITE_INDEXABLE: "true",
+          ALLOW_INDEXING: "true",
           NEXT_PUBLIC_SITE_URL: baseURL,
         },
       },

@@ -41,7 +41,14 @@ test.describe("responsive layout", () => {
   for (const viewport of viewports) {
     test(`no horizontal overflow at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      for (const path of ["/", "/festival-rantau-2027", "/faq"]) {
+      for (const path of [
+        "/",
+        "/history",
+        "/festival-rantau-2027",
+        "/tickets",
+        "/committee",
+        "/faq",
+      ]) {
         await page.goto(path, { waitUntil: "networkidle" });
         const overflow = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,

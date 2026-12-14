@@ -5,6 +5,7 @@ import { AnswerBlock, Updated } from "@/components/ui/answer-block";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { glossary } from "@/data/glossary";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -14,19 +15,10 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Malay and Malaysian glossary — merantau, anak rantau and more",
-  description:
-    "Plain-English definitions of merantau, anak rantau, kampung, balik kampung, muhibbah, gotong-royong, hormat and other Malay and Malaysian terms used across Rantau UK.",
-  path: "/glossary",
-  keywords: [
-    "merantau meaning",
-    "anak rantau meaning",
-    "balik kampung meaning",
-    "muhibbah meaning",
-    "gotong royong meaning",
-    "Malay glossary",
-    "Malaysian terms",
-  ],
+  title: pages.glossary.title,
+  description: pages.glossary.description,
+  path: pages.glossary.path,
+  markdown: pages.glossary.markdown,
 });
 
 export default function GlossaryPage() {
@@ -83,7 +75,9 @@ export default function GlossaryPage() {
             <div className="glossary-grid">
               {glossary.map((term) => (
                 <article className="glossary-card" id={term.id} key={term.id}>
-                  <h2 className="glossary-card__term">{term.term}</h2>
+                  <h2 className="glossary-card__term" lang="ms">
+                    {term.term}
+                  </h2>
                   <p className="glossary-card__def">{term.definition}</p>
                   <p className="glossary-card__where">
                     <strong>Where it appears:</strong> {term.whereUsed}

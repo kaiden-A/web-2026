@@ -7,7 +7,11 @@ import { committeePhotos } from "@/data/images";
 const chapterForBase = (base: string) =>
   chapters.find((chapter) => chapter.city === base)?.name ?? "";
 
-export function CommitteeSection() {
+export function CommitteeSection({
+  showPageLink = false,
+}: {
+  showPageLink?: boolean;
+}) {
   const members = committeeMembers.map((member) => ({
     ...member,
     chapter: chapterForBase(member.uk_base),
@@ -26,6 +30,7 @@ export function CommitteeSection() {
             chapter: member.chapter,
           }))}
           chapterNames={chapters.map((chapter) => chapter.name)}
+          showPageLink={showPageLink}
         >
           {members.map((member) => {
             const photo = committeePhotos[member.name];

@@ -3,9 +3,12 @@ import { chapters } from "../src/data/chapters";
 
 const routes = [
   "/",
+  "/history",
   "/festival-rantau-2027",
+  "/tickets",
   "/chapters",
   ...chapters.map((chapter) => `/chapters/${chapter.slug}`),
+  "/committee",
   "/faq",
   "/glossary",
   "/contact",
@@ -28,13 +31,15 @@ test("titles and descriptions are unique and within sensible lengths", async ({
       .getAttribute("content");
 
     expect(title.length, `${route} title`).toBeGreaterThan(10);
-    expect(title.length, `${route} title`).toBeLessThanOrEqual(70);
+    expect(title.length, `${route} title`).toBeLessThan(60);
     expect(description?.length ?? 0, `${route} description`).toBeGreaterThan(
       60,
     );
-    expect(description?.length ?? 0, `${route} description`).toBeLessThanOrEqual(
-      180,
-    );
+    expect(description?.length ?? 0, `${route} description`).toBeLessThan(155);
+    await expect(
+      page.locator('meta[name="keywords"]'),
+      `${route} keywords tag`,
+    ).toHaveCount(0);
 
     expect(titles.has(title), `duplicate title on ${route}`).toBeFalsy();
     expect(
@@ -98,6 +103,18 @@ test("structured data covers the site's entities", async ({ page }) => {
   expect(chapter).toContain("Place");
   expect(chapter).toContain("Person");
   expect(chapter).toContain("BreadcrumbList");
+
+  const history = await typesFor("/history");
+  expect(history).toContain("BreadcrumbList");
+
+  const committee = await typesFor("/committee");
+  expect(committee).toContain("Person");
+  expect(committee).toContain("ItemList");
+  expect(committee).toContain("BreadcrumbList");
+
+  const tickets = await typesFor("/tickets");
+  expect(tickets).toContain("Event");
+  expect(tickets).toContain("BreadcrumbList");
 });
 
 test("the FAQ schema matches visible answers", async ({ page }) => {
@@ -155,8 +172,8 @@ test("the event schema carries the fictional dates and venue", async ({
     offers: unknown[];
   };
 
-  expect(event.startDate).toBe("2027-06-12T10:00:00Z");
-  expect(event.endDate).toBe("2027-06-13T20:00:00Z");
+  expect(event.startDate).toBe("2027-06-12T11:00:00+01:00");
+  expect(event.endDate).toBe("2027-06-13T21:00:00+01:00");
   expect(event.location.name).toContain("fictional");
   expect(event.offers.length).toBe(4);
 });
@@ -168,5 +185,5 @@ test("freshness and demo honesty are visible", async ({ page }) => {
     await expect(page.locator("footer")).toContainText("Last updated");
   }
   await page.goto("/faq", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("time")).toHaveAttribute("datetime", "2026-12-12");
+  await expect(page.locator("time")).toHaveAttribute("datetime", "2026-12-14");
 });

@@ -2,6 +2,20 @@ import type { NextConfig } from "next";
 
 const isProduction = process.env.NODE_ENV === "production";
 
+const indexingOverride =
+  process.env.ALLOW_INDEXING?.trim() || process.env.SITE_INDEXABLE?.trim();
+const productionDeployment = process.env.VERCEL_ENV
+  ? process.env.VERCEL_ENV === "production"
+  : isProduction;
+const allowIndexing = indexingOverride
+  ? indexingOverride === "true"
+  : productionDeployment;
+
+const markdownLink = (path: string) =>
+  path
+    ? `</llms.txt>; rel="llms", <${path}>; rel="alternate"; type="text/markdown"`
+    : '</llms.txt>; rel="llms"';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -22,6 +36,12 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=(), payment=()",
           },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Only send a robots header when the deployment is blocked. When
+          // indexing is allowed, omitting the header lets page-level metadata
+          // and the 404 noindex rule stay authoritative.
+          ...(allowIndexing
+            ? []
+            : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
           ...(isProduction
             ? [
                 {
@@ -37,8 +57,34 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Link",
-            value:
-              '</llms.txt>; rel="llms", </about.md>; rel="alternate"; type="text/markdown"',
+            value: markdownLink("/about.md"),
+          },
+        ],
+      },
+      {
+        source: "/history",
+        headers: [
+          {
+            key: "Link",
+            value: markdownLink("/history.md"),
+          },
+        ],
+      },
+      {
+        source: "/committee",
+        headers: [
+          {
+            key: "Link",
+            value: markdownLink("/committee.md"),
+          },
+        ],
+      },
+      {
+        source: "/chapters",
+        headers: [
+          {
+            key: "Link",
+            value: markdownLink("/chapters.md"),
           },
         ],
       },
@@ -47,8 +93,34 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Link",
-            value:
-              '</llms.txt>; rel="llms", </festival-rantau-2027.md>; rel="alternate"; type="text/markdown"',
+            value: markdownLink("/festival-rantau-2027.md"),
+          },
+        ],
+      },
+      {
+        source: "/tickets",
+        headers: [
+          {
+            key: "Link",
+            value: markdownLink("/tickets.md"),
+          },
+        ],
+      },
+      {
+        source: "/faq",
+        headers: [
+          {
+            key: "Link",
+            value: markdownLink("/faq.md"),
+          },
+        ],
+      },
+      {
+        source: "/glossary",
+        headers: [
+          {
+            key: "Link",
+            value: markdownLink("/glossary.md"),
           },
         ],
       },

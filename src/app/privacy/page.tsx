@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { AnswerBlock, Updated } from "@/components/ui/answer-block";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -12,11 +13,9 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy (demo) — Rantau UK",
-  description:
-    "Rantau UK is a fictional demonstration with no backend, no analytics, no cookies and no data storage. Forms validate in the browser and send nothing.",
-  path: "/privacy",
-  keywords: ["Rantau UK privacy", "demo privacy", "no data collection"],
+  title: pages.privacy.title,
+  description: pages.privacy.description,
+  path: pages.privacy.path,
 });
 
 export default function PrivacyPage() {

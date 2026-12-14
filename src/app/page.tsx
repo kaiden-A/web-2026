@@ -7,11 +7,13 @@ import { Hero } from "@/components/sections/hero";
 import { History } from "@/components/sections/history";
 import { Involved } from "@/components/sections/involved";
 import { NewsletterForm } from "@/components/sections/newsletter-form";
+import { SiteSummary } from "@/components/sections/site-summary";
 import { StatsBand } from "@/components/sections/stats-band";
 import { Tagline } from "@/components/sections/tagline";
 import { Vision } from "@/components/sections/vision";
 import { Voices } from "@/components/sections/voices";
 import { committeeMembers } from "@/data/content";
+import { pages } from "@/data/pages";
 import { contentUpdated, siteDescription } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -23,19 +25,13 @@ import {
   webPageSchema,
 } from "@/lib/schema";
 
+const page = pages.home;
+
 export const metadata: Metadata = pageMetadata({
-  title: "Rantau UK — Malaysian diaspora network (fictional demo)",
-  description: siteDescription,
-  path: "/",
-  keywords: [
-    "Rantau UK",
-    "Malaysian diaspora UK",
-    "Malaysian community Britain",
-    "anak rantau",
-    "Festival Rantau 2027",
-    "fictional demonstration",
-  ],
-  markdown: "/about.md",
+  title: page.title,
+  description: page.description,
+  path: page.path,
+  markdown: page.markdown,
 });
 
 export default function HomePage() {
@@ -57,11 +53,12 @@ export default function HomePage() {
       />
       <main id="main">
         <Hero />
+        <SiteSummary />
         <StatsBand />
         <Tagline />
-        <History />
+        <History showPageLink />
         <Vision />
-        <CommitteeSection />
+        <CommitteeSection showPageLink />
         <FestivalSection />
         <Voices />
         <Involved />

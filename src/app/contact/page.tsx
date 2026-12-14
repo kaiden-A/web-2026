@@ -5,6 +5,7 @@ import { AnswerBlock, Updated } from "@/components/ui/answer-block";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { content } from "@/data/content";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -13,15 +14,9 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Rantau UK (demo details)",
-  description:
-    "Sample contact details for the fictional Rantau UK network. Nothing is monitored, no form sends data, and no one will reply. The real answer is that this is a demonstration.",
-  path: "/contact",
-  keywords: [
-    "Rantau UK contact",
-    "Malaysian diaspora network contact",
-    "fictional organisation demo",
-  ],
+  title: pages.contact.title,
+  description: pages.contact.description,
+  path: pages.contact.path,
 });
 
 const contactCards = [

@@ -26,7 +26,7 @@ The network is presented as a table laid for everyone: warm cream, coral, mustar
 
 The visual direction is inspired by Giving Kitchen's editorial warmth: one huge idea per screen, people before policy, a print-like palette, clipped ticket corners, curved paper transitions and a clear two-door header. Rantau UK pairs 27 AI-generated photographs with its authored illustrations, one-page architecture and visible demo honesty.
 
-The technical direction is a Next.js App Router application with a deliberate SEO and AI-search layer: answer-first content, route-level metadata, JSON-LD, a generated sitemap, a documented crawler policy, Markdown mirrors and `llms.txt`. The site is indexable only when `SITE_INDEXABLE=true`; every page still says it is a fictional demonstration.
+The technical direction is a Next.js App Router application with a deliberate SEO and AI-search layer: answer-first content, route-level metadata, JSON-LD, a generated sitemap, a documented crawler policy, Markdown mirrors and `llms.txt`. The site is indexable on a production deployment and noindex on previews, with `ALLOW_INDEXING` as an explicit override; every page still says it is a fictional demonstration.
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ The technical direction is a Next.js App Router application with a deliberate SE
 - Social links are placeholders (`#`); there is no ticketing, payment, email or account backend.
 - Riverside Fields is fictional; no live map embed and no real venue is shown.
 - Dates and times are UK time (`Europe/London`).
-- Indexing is opt-in with `SITE_INDEXABLE`. Preview deployments should stay noindex. The public showcase keeps the fictional label in metadata and schema.
+- Indexing defaults on for production and off for Vercel previews. `ALLOW_INDEXING` overrides it. The public showcase keeps the fictional label in metadata and schema.
 - Training crawlers are opted out in `robots.txt`; search and retrieval crawlers are allowed. The policy is documented in `SEO-AEO.md`.
 
 ## Capabilities and Constraints
@@ -66,7 +66,7 @@ The technical direction is a Next.js App Router application with a deliberate SE
 - No real photography, press, testimonials, logos or customer evidence exists. All 27 photographs are AI-generated depictions of fictional people and places, and every slot carries the disclosure.
 - The demo notice, fictional venue note and sample contact notes are part of the evidence, not decoration.
 - The image phase is complete: 27 of 27 images are integrated across the hero, history, committee, festival, stories and involvement sections, with alt text, captions and dimensions in `src/data/images.ts`.
-- The SEO/AEO layer is implemented and tested: 57 Playwright tests, axe scans and a static build with 30 generated pages.
+- The SEO/AEO layer is implemented and tested: 63 Playwright tests, axe scans and a static build with 37 generated pages.
 
 ## Product Principles
 

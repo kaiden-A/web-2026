@@ -8,7 +8,7 @@ This document records how the Next.js build is made discoverable, extractable an
 
 ## 1. Indexing mode
 
-The site is **noindex by default**. Production sets `SITE_INDEXABLE=true` only for the public showcase. Every page then carries:
+The site is indexable by default on a production deployment and noindex on a Vercel preview. `ALLOW_INDEXING=true` or `false` overrides the automatic decision for either mode. Every page carries:
 
 - a visible “Demo content — fictional organisation” notice;
 - a title and description that say the organisation is fictional;
@@ -17,7 +17,7 @@ The site is **noindex by default**. Production sets `SITE_INDEXABLE=true` only f
 
 This is not a real organisation competing for real diaspora queries. It is a demonstration of the technical and editorial work, labelled as such.
 
-Preview deployments should keep `SITE_INDEXABLE=false`. A search engine or agent that reads a preview sees `noindex` and the same visible demo notice.
+A search engine or agent that reads a preview sees `noindex, nofollow`, a `noindex` `X-Robots-Tag`, a disallowing `robots.txt` and the same visible demo notice. When indexing is allowed, no `X-Robots-Tag` is sent, so the page-level meta tag and the 404 noindex rule remain authoritative.
 
 ---
 
@@ -27,27 +27,32 @@ One page owns each fact family. Other pages summarise and link.
 
 | Fact family | Owning page |
 | --- | --- |
-| What Rantau UK is, brand, key numbers, history, vision, committee, stories | `/` |
+| What Rantau UK is, brand, key numbers, vision and stories | `/` (summary) |
+| The full fictional history, 1998–2026 | `/history` |
 | Festival Rantau 2027: dates, venue, programme, tickets, festival FAQ | `/festival-rantau-2027` |
+| Ticket tiers, prices and demo rules | `/tickets` |
 | The seven regional chapters and the network structure | `/chapters` |
 | A single chapter's local facts and people | `/chapters/[slug]` |
+| Committee roles and biographies | `/committee` |
 | Cross-site questions: is it real, membership, data, tickets | `/faq` |
 | Malay and Malaysian terms | `/glossary` |
 | Sample contact details and the limits of the demo | `/contact` |
 | Data handling, terms and accessibility | `/privacy`, `/terms`, `/accessibility` |
 
-The home page keeps the full storytelling experience required by the brief. The topic pages add depth rather than replacing it. The festival page repeats the event facts because they are the page's reason to exist; the home page keeps the poster, countdown, programme and tickets for the one-page experience.
+The home page is the summary and links to the owning pages. The festival page repeats the event facts because they are the page's reason to exist; `/tickets` carries the full ticket detail.
 
 ---
 
 ## 3. Metadata rules
 
 - One `h1` per page; `h2` sections answer a question or name a fact family.
-- Titles are unique and under 70 characters; descriptions are unique, 60–180 characters, and say what the page contains.
-- Canonicals are self-referencing and built from `NEXT_PUBLIC_SITE_URL`.
-- `openGraph` and `twitter` use the 1200×630 demo card.
+- Titles are unique and under 60 characters; descriptions are unique, under 155 characters, and say what the page contains.
+- Canonicals are self-referencing and built from the single `siteUrl` config in `src/data/site.ts`.
+- `hreflang` alternates are emitted for `en-GB` and `x-default`; the document is `<html lang="en-GB">` and Malay glossary terms carry `lang="ms"`.
+- `openGraph` and `twitter` use the absolute 1200×630 demo card URL.
 - `en-GB` language and `Europe/London` times.
 - The 404 page is `noindex` and has no canonical.
+- No meta keywords tag is emitted.
 - The sitemap contains only indexable, canonical HTML routes; Markdown mirrors and discovery files are excluded.
 - Security headers are set in `next.config.ts`; `poweredByHeader` is off.
 
@@ -61,9 +66,12 @@ All JSON-LD is generated from the same data as the visible page.
 | --- | --- |
 | All pages (layout) | `Organization`, `WebSite` |
 | `/` | `WebPage`, `Event`, `ItemList` (chapters), `ItemList` (committee), `Person` × 8 |
+| `/history` | `WebPage`, `BreadcrumbList` |
 | `/festival-rantau-2027` | `WebPage`, `Event`, `Offer` × 4, `FAQPage`, `BreadcrumbList` |
+| `/tickets` | `WebPage`, `Event`, `Offer` × 4, `BreadcrumbList` |
 | `/chapters` | `CollectionPage`, `ItemList`, `BreadcrumbList` |
 | `/chapters/[slug]` | `WebPage`, `Place`, `Person`, `BreadcrumbList` |
+| `/committee` | `WebPage`, `ItemList`, `Person` × 8, `BreadcrumbList` |
 | `/faq` | `WebPage`, `FAQPage`, `BreadcrumbList` |
 | `/glossary` | `WebPage`, `DefinedTermSet`, `BreadcrumbList` |
 | `/contact` | `ContactPage`, `BreadcrumbList` |
@@ -72,8 +80,8 @@ All JSON-LD is generated from the same data as the visible page.
 Rules:
 
 - FAQ schema answers are the same strings as the visible answers.
-- The event schema uses the fictional dates, the fictional venue name and four offers. It does not pretend Riverside Fields is real.
-- Person schema uses the fictional names and roles from `content.json`. No `sameAs` links are invented.
+- The event schema uses `2027-06-12T11:00:00+01:00` to `2027-06-13T21:00:00+01:00`, the fictional venue name and four offers with GBP prices. It does not pretend Riverside Fields is real.
+- Person schema uses the fictional names, roles and AI-generated portraits from the site. The Organization `sameAs` links point to the demo social handles, not real profiles.
 - No aggregate ratings, reviews, awards or third-party citations are fabricated.
 
 ---
@@ -87,7 +95,7 @@ The pages use the patterns that answer engines extract well, without writing sep
 - **Comparison table** — the four ticket tiers, in visible text and a real `<table>`.
 - **FAQ** — native `<details>` rows, grouped by topic, with one question per row.
 - **Statistic blocks with dates** — the 2026 proof numbers, the membership figures, the founding year.
-- **Visible freshness** — “Last updated 12 December 2026” and matching `dateModified`.
+- **Visible freshness** — “Last updated 14 December 2026” and matching `dateModified`.
 - **Internal links** — topic pages link back to the home sections, the festival and the FAQ.
 
 What is deliberately avoided:
@@ -107,8 +115,8 @@ What is deliberately avoided:
 | Group | Policy | Why |
 | --- | --- | --- |
 | `*` | Allow `/` | Keeps agent search APIs and conventional crawlers covered. |
-| `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `ChatGPT-User`, `Claude-User`, `Perplexity-User` | Allow `/` | Search discovery and user-triggered retrieval. |
-| `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`, `meta-externalagent` | Disallow `/` | Model-development and training crawlers are opted out by default. |
+| `Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `Claude-User` | Allow `/` | Search discovery and user-triggered retrieval. |
+| `GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`, `Applebot-Extended`, `Bytespider` | Disallow `/` | Model-development and training crawlers are opted out by default. |
 
 Notes:
 
@@ -126,7 +134,11 @@ Notes:
 | `/llms.txt` | Short overview: what the site is, key facts, pages, contact, demo notice, crawler policy. |
 | `/llms-full.txt` | The main content in one Markdown file. |
 | `/about.md` | Entity facts, vision, mission, values. |
+| `/history.md` | The full fictional history from 1998 to today. |
 | `/festival-rantau-2027.md` | Event dates, venue, programme and demo rules. |
+| `/tickets.md` | Ticket tiers, prices and demo rules. |
+| `/committee.md` | Committee profiles and roles. |
+| `/chapters.md` | The seven regional chapter summaries. |
 | `/tickets.md` | Ticket tiers as a Markdown table. |
 | `/faq.md` | The full FAQ. |
 | `/glossary.md` | The glossary. |
@@ -222,4 +234,4 @@ When changing content or routes:
 - [ ] Run `npm run lint`, `npm run typecheck`, `npm run build` and `npm test`.
 - [ ] Re-check axe, the 404 status and the no-JS reading path.
 - [ ] Re-check the live `robots.txt`, sitemap and `llms.txt`.
-- [ ] Keep `SITE_INDEXABLE=false` on previews.
+- [ ] Keep previews noindex; `VERCEL_ENV=preview` does this automatically unless `ALLOW_INDEXING` is overridden.

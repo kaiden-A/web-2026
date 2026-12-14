@@ -34,16 +34,9 @@ export async function generateMetadata({
   if (!chapter) return {};
 
   return pageMetadata({
-    title: `${chapter.name} chapter — Malaysians in ${chapter.city}`,
-    description: `The ${chapter.name} chapter of Rantau UK, a fictional Malaysian diaspora network based around ${chapter.city}. Meet the committee and explore the chapter.`,
+    title: `${chapter.name} | Malaysians in ${chapter.city} (Demo)`,
+    description: `The ${chapter.name} chapter connects Malaysians around ${chapter.city} to 42 associations and 5,800+ members. Meet the local committee and join free.`,
     path: `/chapters/${chapter.slug}`,
-    keywords: [
-      `${chapter.name} Rantau UK`,
-      `Malaysians in ${chapter.city}`,
-      `Malaysian community ${chapter.city}`,
-      "anak rantau",
-      "fictional demonstration",
-    ],
   });
 }
 

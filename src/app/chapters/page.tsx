@@ -7,6 +7,7 @@ import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { chapters } from "@/data/chapters";
 import { content } from "@/data/content";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -16,18 +17,10 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Rantau UK chapters — Malaysians across Britain",
-  description:
-    "Rantau UK's seven fictional chapters across Britain: London & South East, Midlands, North West, Yorkshire & North East, Scotland, Wales and South West. Find your nearest chapter.",
-  path: "/chapters",
-  keywords: [
-    "Rantau UK chapters",
-    "Malaysian community London",
-    "Malaysian society Midlands",
-    "Malaysian community Manchester",
-    "Malaysian community Scotland",
-    "Malaysian community Wales",
-  ],
+  title: pages.chapters.title,
+  description: pages.chapters.description,
+  path: pages.chapters.path,
+  markdown: pages.chapters.markdown,
 });
 
 const chapterDescription =
@@ -135,10 +128,10 @@ export default function ChaptersPage() {
               </p>
             </div>
             <div className="related-links">
-              <Link className="related-link" href="/#history">
-                Read the history
+              <Link className="related-link" href="/history">
+                Read the full history
               </Link>
-              <Link className="related-link" href="/#committee">
+              <Link className="related-link" href="/committee">
                 Meet the committee
               </Link>
               <Link className="related-link" href="/faq">

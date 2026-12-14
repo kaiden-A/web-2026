@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Countdown } from "@/components/sections/countdown";
 import { FestivalGallery } from "@/components/sections/festival-gallery";
 import {
@@ -51,7 +52,7 @@ export function FestivalHead() {
   );
 }
 
-export function TicketsGrid() {
+export function TicketsGrid({ showPageLink = false }: { showPageLink?: boolean }) {
   const [early, standard, family, free] = event.tickets;
 
   return (
@@ -64,7 +65,12 @@ export function TicketsGrid() {
         </div>
         <p className="tickets__note">
           Early bird prices run until 31 March 2027. Under 12s go free. All
-          passes are demo passes; no payment is taken.
+          passes are demo passes; no payment is taken.{" "}
+          {showPageLink ? (
+            <Link className="text-link" href="/tickets">
+              See all ticket tiers and prices
+            </Link>
+          ) : null}
         </p>
       </div>
       <div className="ticket-grid">
@@ -160,7 +166,7 @@ export function FestivalSection() {
         <FestivalPlanProvider>
           <ProgrammeTabs days={content.flagship_event.programme} />
         </FestivalPlanProvider>
-        <TicketsGrid />
+        <TicketsGrid showPageLink />
       </div>
     </section>
   );

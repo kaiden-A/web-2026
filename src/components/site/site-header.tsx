@@ -15,11 +15,16 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDialogElement>(null);
 
-  const pathActive = pathname.startsWith("/festival-rantau-2027")
+  const pathActive = pathname.startsWith("/festival-rantau-2027") ||
+    pathname.startsWith("/tickets")
     ? "festival"
     : pathname.startsWith("/chapters")
       ? "chapters"
-      : null;
+      : pathname === "/history"
+        ? "history"
+        : pathname === "/committee"
+          ? "committee"
+          : null;
   const activeId = pathname === "/" ? sectionActive : pathActive;
 
   useEffect(() => {
@@ -147,7 +152,7 @@ export function SiteHeader() {
               </Link>
             </li>
             <li style={{ "--i": 1 } as CSSProperties}>
-              <Link href="/#history" onClick={closeMenu}>
+              <Link href="/history" onClick={closeMenu}>
                 History <span>02</span>
               </Link>
             </li>
@@ -157,7 +162,7 @@ export function SiteHeader() {
               </Link>
             </li>
             <li style={{ "--i": 3 } as CSSProperties}>
-              <Link href="/#committee" onClick={closeMenu}>
+              <Link href="/committee" onClick={closeMenu}>
                 Committee <span>04</span>
               </Link>
             </li>

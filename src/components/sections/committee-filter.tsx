@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface MemberMeta {
@@ -11,12 +12,14 @@ interface CommitteeFilterProps {
   members: MemberMeta[];
   chapterNames: string[];
   children: ReactNode;
+  showPageLink?: boolean;
 }
 
 export function CommitteeFilter({
   members,
   chapterNames,
   children,
+  showPageLink = false,
 }: CommitteeFilterProps) {
   const [filter, setFilter] = useState("all");
   const gridRef = useRef<HTMLDivElement>(null);
@@ -87,7 +90,12 @@ export function CommitteeFilter({
       </div>
       <p className="committee__note">
         Portraits are AI-generated images of fictional people. All names and
-        biographies are fictional demo content.
+        biographies are fictional demo content.{" "}
+        {showPageLink ? (
+          <Link className="text-link" href="/committee">
+            Read the full committee page
+          </Link>
+        ) : null}
       </p>
     </>
   );

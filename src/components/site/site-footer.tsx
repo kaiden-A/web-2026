@@ -5,11 +5,12 @@ import { content } from "@/data/content";
 import { contentUpdatedLabel, socialLinks, topicNav } from "@/data/site";
 
 const exploreLinks = [
-  { href: "/#about", label: "About Rantau UK" },
-  { href: "/#history", label: "Our history" },
+  { href: "/", label: "About Rantau UK" },
+  { href: "/history", label: "Our history" },
   { href: "/#vision", label: "Vision & mission" },
-  { href: "/#committee", label: "Committee 2025–2027" },
+  { href: "/committee", label: "Committee 2025–2027" },
   { href: "/festival-rantau-2027", label: "Festival Rantau 2027" },
+  { href: "/tickets", label: "Tickets and passes" },
   { href: "/#involved", label: "Get involved" },
 ];
 

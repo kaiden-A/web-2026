@@ -1,18 +1,25 @@
-import { committeeMembers, content } from "@/data/content";
 import { chapters } from "@/data/chapters";
+import { committeeMembers, content } from "@/data/content";
 import { faqs, type FaqItem } from "@/data/faq";
 import { glossary } from "@/data/glossary";
+import { committeePhotos } from "@/data/images";
 import {
   contentUpdated,
   demoNotice,
+  siteAnswer,
   siteDescription,
   siteLanguage,
   siteName,
+  siteTagline,
   siteUrl,
+  socialProfiles,
 } from "@/data/site";
 
 const orgId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
+
+const absolutePath = (path: string) =>
+  `${siteUrl}${path === "/" ? "" : path}`;
 
 export const organizationSchema = () => ({
   "@type": "Organization",
@@ -22,7 +29,8 @@ export const organizationSchema = () => ({
   url: siteUrl,
   logo: `${siteUrl}/assets/favicon.svg`,
   image: `${siteUrl}/assets/og.png`,
-  description: `${siteDescription} ${demoNotice}`,
+  slogan: siteTagline,
+  description: `${siteAnswer} ${demoNotice}`,
   disambiguatingDescription:
     "Fictional demonstration organisation created for the WEB '26 hackathon; not a real Malaysian diaspora network.",
   foundingDate: String(content.about.founded),
@@ -62,6 +70,25 @@ export const organizationSchema = () => ({
     "student support",
     "Festival Rantau",
   ],
+  knowsLanguage: ["en-GB", "ms"],
+  sameAs: [...socialProfiles],
+  additionalProperty: [
+    {
+      "@type": "PropertyValue",
+      name: "Registered members",
+      value: 5800,
+    },
+    {
+      "@type": "PropertyValue",
+      name: "Affiliated associations",
+      value: 42,
+    },
+    {
+      "@type": "PropertyValue",
+      name: "Regional chapters",
+      value: 7,
+    },
+  ],
 });
 
 export const websiteSchema = () => ({
@@ -69,6 +96,7 @@ export const websiteSchema = () => ({
   "@id": websiteId,
   url: siteUrl,
   name: siteName,
+  alternateName: "Rangkaian Anak Rantau Malaysia UK",
   description: siteDescription,
   inLanguage: siteLanguage,
   publisher: { "@id": orgId },
@@ -82,13 +110,14 @@ export const webPageSchema = (options: {
   dateModified?: string;
 }) => ({
   "@type": options.type ?? "WebPage",
-  "@id": `${siteUrl}${options.path === "/" ? "" : options.path}#webpage`,
-  url: `${siteUrl}${options.path === "/" ? "" : options.path}`,
+  "@id": `${absolutePath(options.path)}#webpage`,
+  url: absolutePath(options.path),
   name: options.name,
   description: options.description,
   isPartOf: { "@id": websiteId },
   about: { "@id": orgId },
   inLanguage: siteLanguage,
+  datePublished: contentUpdated,
   dateModified: options.dateModified ?? contentUpdated,
   isAccessibleForFree: true,
   publisher: { "@id": orgId },
@@ -98,12 +127,12 @@ export const breadcrumbSchema = (
   items: Array<{ name: string; path: string }>,
 ) => ({
   "@type": "BreadcrumbList",
-  "@id": `${siteUrl}${items[items.length - 1]?.path ?? "/"}#breadcrumb`,
+  "@id": `${absolutePath(items[items.length - 1]?.path ?? "/")}#breadcrumb`,
   itemListElement: items.map((item, index) => ({
     "@type": "ListItem",
     position: index + 1,
     name: item.name,
-    item: `${siteUrl}${item.path === "/" ? "" : item.path}`,
+    item: absolutePath(item.path),
   })),
 });
 
@@ -114,7 +143,8 @@ export const itemListSchema = (options: {
   items: Array<{ name: string; path: string }>;
 }) => ({
   "@type": "ItemList",
-  "@id": `${siteUrl}${options.path}#itemlist`,
+  "@id": `${absolutePath(options.path)}#itemlist`,
+  url: absolutePath(options.path),
   name: options.name,
   description: options.description,
   numberOfItems: options.items.length,
@@ -122,7 +152,7 @@ export const itemListSchema = (options: {
     "@type": "ListItem",
     position: index + 1,
     name: item.name,
-    url: `${siteUrl}${item.path}`,
+    url: absolutePath(item.path),
   })),
 });
 
@@ -140,11 +170,16 @@ export const chapterItemListSchema = () =>
 
 export const personSchema = (member: (typeof committeeMembers)[number]) => ({
   "@type": "Person",
-  "@id": `${siteUrl}/#person-${member.slug}`,
+  "@id": `${siteUrl}/committee#member-${member.slug}`,
   name: member.name,
   jobTitle: member.role,
   description: member.bio,
+  image: committeePhotos[member.name]
+    ? `${siteUrl}${committeePhotos[member.name].src}`
+    : undefined,
+  url: `${siteUrl}/committee#member-${member.slug}`,
   worksFor: { "@id": orgId },
+  memberOf: { "@id": orgId },
   workLocation: {
     "@type": "Place",
     name: `${member.uk_base}, United Kingdom`,
@@ -157,10 +192,10 @@ export const committeeListSchema = () =>
     name: "Rantau UK committee 2025–2027",
     description:
       "The eight unpaid committee members of the fictional Rantau UK network.",
-    path: "/#committee",
+    path: "/committee",
     items: committeeMembers.map((member) => ({
       name: `${member.name} — ${member.role}`,
-      path: `/#member-${member.slug}`,
+      path: `/committee#member-${member.slug}`,
     })),
   });
 
@@ -172,14 +207,16 @@ export const eventSchema = () => {
     "@type": "Event",
     "@id": `${url}#event`,
     name: "Festival Rantau 2027 (fictional demo event)",
-    description: `${event.description} This is a fictional event created for the WEB '26 hackathon; Riverside Fields and all details are invented.`,
-    startDate: "2027-06-12T10:00:00Z",
-    endDate: "2027-06-13T20:00:00Z",
+    description: `${event.description} Festival Rantau 2027 is a fictional demo event created for the WEB '26 hackathon; Riverside Fields, the programme and every figure are invented.`,
+    startDate: "2027-06-12T11:00:00+01:00",
+    endDate: "2027-06-13T21:00:00+01:00",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
       name: "Riverside Fields (fictional venue)",
+      description:
+        "A fictional London festival field created for the WEB '26 hackathon demo.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "London",
@@ -191,25 +228,33 @@ export const eventSchema = () => {
     organizer: { "@id": orgId },
     isAccessibleForFree: false,
     typicalAgeRange: "All ages",
-    offers: event.tickets.map((ticket) => ({
-      "@type": "Offer",
-      name: ticket.type,
-      price:
+    offers: event.tickets.map((ticket) => {
+      const price =
         ticket.price === "Free"
           ? 0
-          : Number(ticket.price.replace("£", "")),
-      priceCurrency: "GBP",
-      availability: "https://schema.org/InStock",
-      url: `${url}#tickets`,
-      validFrom: "2026-12-12",
-      ...(ticket.price === "£8" ? { validThrough: "2027-03-31" } : {}),
-    })),
+          : Number(ticket.price.replace("£", ""));
+
+      return {
+        "@type": "Offer",
+        name: ticket.type,
+        price,
+        priceCurrency: "GBP",
+        availability: "https://schema.org/InStock",
+        url: `${siteUrl}/tickets`,
+        validFrom: contentUpdated,
+        ...(ticket.price === "£8" ? { validThrough: "2027-03-31" } : {}),
+      };
+    }),
   };
 };
 
 export const faqSchema = (items: FaqItem[] = faqs, path = "/faq") => ({
   "@type": "FAQPage",
-  "@id": `${siteUrl}${path}#faq`,
+  "@id": `${absolutePath(path)}#faq`,
+  url: absolutePath(path),
+  inLanguage: siteLanguage,
+  isPartOf: { "@id": websiteId },
+  about: { "@id": orgId },
   mainEntity: items.map((item) => ({
     "@type": "Question",
     name: item.question,
@@ -223,9 +268,12 @@ export const faqSchema = (items: FaqItem[] = faqs, path = "/faq") => ({
 export const definedTermSetSchema = () => ({
   "@type": "DefinedTermSet",
   "@id": `${siteUrl}/glossary#terms`,
+  url: `${siteUrl}/glossary`,
   name: "Rantau UK Malay and Malaysian glossary",
   description:
     "Malay and Malaysian terms used across the Rantau UK demonstration site, with plain-English definitions.",
+  inLanguage: siteLanguage,
+  isPartOf: { "@id": websiteId },
   hasDefinedTerm: glossary.map((term) => ({
     "@type": "DefinedTerm",
     "@id": `${siteUrl}/glossary#${term.id}`,

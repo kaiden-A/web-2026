@@ -1,7 +1,17 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/data/site";
+import { isIndexable, siteUrl } from "@/data/site";
+import { searchCrawlers, trainingCrawlers } from "@/data/crawlers";
 
 export default function robots(): MetadataRoute.Robots {
+  const sitemap = `${siteUrl}/sitemap.xml`;
+
+  if (!isIndexable) {
+    return {
+      rules: [{ userAgent: "*", disallow: "/" }],
+      sitemap,
+    };
+  }
+
   return {
     rules: [
       {
@@ -9,32 +19,14 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
       {
-        userAgent: [
-          "Googlebot",
-          "Bingbot",
-          "OAI-SearchBot",
-          "PerplexityBot",
-          "Claude-SearchBot",
-          "ChatGPT-User",
-          "Claude-User",
-          "Perplexity-User",
-        ],
+        userAgent: [...searchCrawlers],
         allow: "/",
       },
       {
-        // Training and model-development crawlers are opted out.
-        // Search and user-triggered retrieval crawlers above stay allowed.
-        userAgent: [
-          "GPTBot",
-          "ClaudeBot",
-          "CCBot",
-          "Google-Extended",
-          "meta-externalagent",
-        ],
+        userAgent: [...trainingCrawlers],
         disallow: "/",
       },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    sitemap,
   };
 }

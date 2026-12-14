@@ -33,12 +33,12 @@ Copy `.env.example` to `.env.local` for local work:
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, canonicals, sitemap and `llms.txt`. No trailing slash. |
-| `SITE_INDEXABLE` | `true` only for the public showcase. Previews should stay `false`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadataBase, canonicals, `og:url`, `og:image`, sitemap, robots and every absolute URL in `llms.txt` and the Markdown mirrors. Defaults to `https://rantau-uk-web-2026.vercel.app`. |
+| `ALLOW_INDEXING` | Optional `true`/`false` override. When omitted, a Vercel production deployment is indexable and a preview is not. |
 | `GOOGLE_SITE_VERIFICATION` | Optional Search Console verification token. |
 | `BING_SITE_VERIFICATION` | Optional Bing Webmaster verification token. |
 
-The site is **noindex by default**. Set `SITE_INDEXABLE=true` in production to publish the showcase. Every page still carries the visible demo notice, and every title and description says the organisation is fictional.
+The site is indexable by default on a production deployment and noindex on a Vercel preview. `ALLOW_INDEXING=true` or `false` overrides that decision. The meta tag, `X-Robots-Tag` header and `robots.txt` are generated from the same value. Every page still carries the visible demo notice.
 
 ---
 
@@ -46,21 +46,24 @@ The site is **noindex by default**. Set `SITE_INDEXABLE=true` in production to p
 
 | Route | Purpose |
 | --- | --- |
-| `/` | The full one-page story: about, history, vision, committee, festival, stories and involvement. |
+| `/` | The summary story: what Rantau UK is, key facts, history, vision, committee, festival, stories and involvement, with links to the owning pages. |
+| `/history` | The full fictional history from 1998 to today, with key facts and the committee link. |
 | `/festival-rantau-2027` | The event's owning page: dates, venue, both programme days, tickets, venue illustration and FAQ. |
+| `/tickets` | Dedicated ticket page: all four tiers, demo prices and the ticket FAQ. |
 | `/chapters` | The seven regional chapters as a collection page. |
 | `/chapters/[slug]` | Seven statically generated chapter pages, each with local facts and committee members. |
+| `/committee` | The dedicated committee page with all eight profiles and Person markup. |
 | `/faq` | 18 direct answers in four groups. |
 | `/glossary` | 14 Malay and Malaysian terms with plain-English definitions. |
 | `/contact` | Sample contact details and an honest explanation that nothing is monitored. |
 | `/privacy` | Demo privacy statement: no backend, analytics, cookies or storage. |
 | `/terms` | Demo terms: fiction, no tickets, no payments, no advice. |
 | `/accessibility` | WCAG 2.2 AA target, what works and known limitations. |
-| `/llms.txt` | Curated overview for AI systems. |
+| `/llms.txt` | Curated overview for AI systems, generated from `src/data/pages.ts`. |
 | `/llms-full.txt` | The main content in one Markdown file. |
-| `/about.md`, `/festival-rantau-2027.md`, `/tickets.md`, `/faq.md`, `/glossary.md` | Markdown mirrors at stable URLs. |
+| `/about.md`, `/history.md`, `/festival-rantau-2027.md`, `/tickets.md`, `/committee.md`, `/chapters.md`, `/faq.md`, `/glossary.md` | Markdown mirrors at stable URLs. |
 | `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest` | Generated discovery files. |
-| `/.well-known/ai-catalog.json` | Static inventory of the machine-readable resources. |
+| `/.well-known/ai-catalog.json` | Generated inventory of the machine-readable resources. |
 
 Unknown paths return a real **404** status with the branded error card.
 
@@ -94,15 +97,15 @@ All facts are server-rendered. Client components are limited to the interactions
 
 ## SEO layer
 
-- **Metadata API** per route: unique title and description, canonical URL, Open Graph, Twitter card, `en-GB`, keywords and robots directives.
-- **`robots.ts`**: search and retrieval crawlers are allowed; training crawlers (`GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`, `meta-externalagent`) are opted out. A wildcard rule keeps agent search APIs covered.
+- **Metadata API** per route: unique title and description, self-referencing canonical, `hreflang` for `en-GB` and `x-default`, Open Graph, Twitter card, `en-GB` and robots directives. No meta keywords tag.
+- **`robots.ts`**: search and retrieval crawlers are allowed; training crawlers (`GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`, `Applebot-Extended`, `Bytespider`) are opted out. The same list is printed in `llms.txt`.
 - **`sitemap.ts`**: every indexable route, including all seven chapter pages, with `lastModified`, `changeFrequency` and `priority`.
 - **JSON-LD `@graph`**: `Organization`, `WebSite`, `WebPage`, `Event`, `Offer`, `FAQPage`, `BreadcrumbList`, `Person`, `ItemList`, `Place`, `DefinedTermSet` and `ContactPage`.
 - **Answer-first content**: 40â€“60 word definition blocks, question-shaped headings, a ticket comparison table, visible â€œlast updatedâ€ and descriptive internal links.
 - **Images**: `next/image` with responsive `sizes`, AVIF/WebP, explicit dimensions and priority only on the hero.
 - **Fonts**: `next/font` self-hosts Fraunces, Manrope and Geist Mono, removing the Google Fonts render-blocking request.
 - **Security headers** in `next.config.ts`: nosniff, referrer policy, permissions policy, frame options and HSTS in production.
-- **Canonicals** are built from `NEXT_PUBLIC_SITE_URL`; the default is a placeholder and must be replaced for production.
+- **Canonicals** and absolute URLs are built from the single `siteUrl` config in `src/data/site.ts`; the default is `https://rantau-uk-web-2026.vercel.app`.
 
 ### AI-search layer
 
@@ -157,7 +160,7 @@ npm run build
 npm test
 ```
 
-The Playwright suite has **57 tests** covering routes, 404 status, metadata, JSON-LD, discovery files, interactions, no-JS rendering, responsive overflow and axe scans.
+The Playwright suite has **63 tests** covering routes, 404 status, metadata, JSON-LD, discovery files, interactions, no-JS rendering, responsive overflow and axe scans.
 
 ---
 
@@ -185,12 +188,12 @@ npm run start
 
 Before publishing:
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the production origin.
-2. Set `SITE_INDEXABLE=true`.
+1. Set `NEXT_PUBLIC_SITE_URL` to the production origin, or omit it to use the default live URL.
+2. Leave `ALLOW_INDEXING` unset for the automatic production/preview decision, or set it explicitly.
 3. Add `GOOGLE_SITE_VERIFICATION` and/or `BING_SITE_VERIFICATION` if needed.
 4. Submit `/sitemap.xml` in Search Console and Bing Webmaster Tools.
 5. Check `/robots.txt`, `/llms.txt` and a few `.md` mirrors on the live domain.
-6. Keep preview deployments `SITE_INDEXABLE=false`.
+6. Keep preview deployments noindex; the `VERCEL_ENV=preview` default does this automatically.
 
 The demo remains fictional. If it is ever replaced by a real organisation, the demo notice, sample contact details and fictional venue must be replaced at the same time.
 
@@ -199,9 +202,9 @@ The demo remains fictional. If it is ever replaced by a real organisation, the d
 ## Notes for the next editor
 
 - `content.json` is still the source of truth for every factual claim. New prose may explain those facts but must not invent new numbers, people, dates, venues or contact details.
-- The home page keeps the original one-page experience; the topic pages add depth rather than replacing it.
+- The home page is the summary; `/history`, `/committee`, `/tickets`, `/chapters` and `/festival-rantau-2027` own the detailed versions.
 - `/festival-rantau-2027` owns the event detail. If you add a new festival fact, update `src/data/content.ts` consumers and the Markdown generators.
-- The `.md` mirrors and `llms.txt` are generated from the same data. Update `src/lib/markdown.ts` when you add a fact family.
-- The robots policy is deliberate. If you change training-crawler rules, update `src/app/robots.ts` and `SEO-AEO.md`.
-- `SITE_INDEXABLE` is opt-in on purpose. Do not remove the guard.
+- The `.md` mirrors, `llms.txt` and sitemap share `src/data/pages.ts`. Update the catalogue when you add an indexable page.
+- The robots policy is deliberate. If you change crawler rules, update `src/data/crawlers.ts`; `robots.txt` and `llms.txt` both read it.
+- `ALLOW_INDEXING` is the explicit override; behind it, production/preview detection is deliberate. Do not bypass both.
 - Keep the demo notice visible in the footer, mobile menu, forms, map note and schema descriptions.

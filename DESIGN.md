@@ -163,7 +163,7 @@ The axe pass found two marginal cases in the original palette. They are fixed in
 8. Any new form must say what it does, send nothing, and show a calm success state.
 9. Prefer paper edges, dotted rules and selvedge over generic rounded cards and drop shadows.
 10. If a section starts to feel like a dashboard, reduce it to one headline, one number or one image and let it breathe.
-11. Indexing is opt-in. Keep the `SITE_INDEXABLE` guard and repeat the fictional-demo label in titles, descriptions and schema descriptions.
+11. Indexing follows the deployment: on for production, off for previews, with `ALLOW_INDEXING` as the override. Repeat the fictional-demo label in titles, descriptions and schema descriptions.
 12. Give each fact family one owning page. If a page summarises another, link to the owner instead of duplicating the full fact set.
 13. When you add a page or a fact family, update the sitemap, the Markdown generators and `llms.txt` in the same change.
 14. Do not write separate content “for AI”, invent third-party authority or add schema that the visible page does not support.

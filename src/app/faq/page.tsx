@@ -7,6 +7,8 @@ import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { faqs } from "@/data/faq";
+import { pages } from "@/data/pages";
+import { contentUpdatedLabel, siteAnswer } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -16,18 +18,10 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Rantau UK FAQ — membership, chapters and Festival Rantau 2027",
-  description:
-    "Direct answers about Rantau UK: what it is, whether it is real, membership, chapters, Festival Rantau 2027 tickets and what this demo does with data.",
-  path: "/faq",
-  keywords: [
-    "Rantau UK FAQ",
-    "Malaysian diaspora network",
-    "anak rantau meaning",
-    "Festival Rantau tickets",
-    "Rantau UK membership",
-    "fictional organisation demo",
-  ],
+  title: pages.faq.title,
+  description: pages.faq.description,
+  path: pages.faq.path,
+  markdown: pages.faq.markdown,
 });
 
 export default function FaqPage() {
@@ -62,7 +56,7 @@ export default function FaqPage() {
             { name: "Home", path: "/" },
             { name: "FAQ", path: "/faq" },
           ]}
-          meta={["18 answers", "4 groups", "Updated 12 December 2026"]}
+          meta={["18 answers", "4 groups", `Updated ${contentUpdatedLabel}`]}
         >
           <Link className="btn btn--primary btn--lg" href="/chapters">
             Explore the chapters
@@ -75,7 +69,7 @@ export default function FaqPage() {
         <section className="page-section page-section--paper">
           <div className="wrap">
             <AnswerBlock label="What is Rantau UK in one answer?">
-              {faqs[0].answer}
+              {siteAnswer}
             </AnswerBlock>
             <FaqAccordion items={faqs} grouped />
             <Updated />

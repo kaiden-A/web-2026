@@ -1,66 +1,41 @@
-import { committeeMembers, content } from "@/data/content";
 import { chapters } from "@/data/chapters";
+import { committeeMembers, content } from "@/data/content";
 import { faqsByGroup } from "@/data/faq";
 import { glossary } from "@/data/glossary";
+import { indexablePages } from "@/data/pages";
 import {
   contentUpdatedLabel,
   demoNotice,
-  siteDescription,
+  isIndexable,
+  siteAnswer,
   siteName,
   siteTagline,
   siteUrl,
 } from "@/data/site";
+import { searchCrawlers, trainingCrawlers } from "@/data/crawlers";
 
-const pageList = [
-  {
-    path: "/",
-    title: "Rantau UK home",
-    description:
-      "The full one-page story: what Rantau UK is, its history, vision, committee and Festival Rantau 2027.",
-  },
-  {
-    path: "/festival-rantau-2027",
-    title: "Festival Rantau 2027",
-    description:
-      "Dates, venue, programme, ticket tiers and frequently asked questions for the fictional festival.",
-  },
-  {
-    path: "/chapters",
-    title: "Regional chapters",
-    description:
-      "The seven Rantau UK chapters across Britain, with links to each chapter page.",
-  },
-  {
-    path: "/faq",
-    title: "Frequently asked questions",
-    description:
-      "Direct answers about Rantau UK, membership, the festival and the demonstration.",
-  },
-  {
-    path: "/glossary",
-    title: "Malay and Malaysian glossary",
-    description:
-      "Plain-English definitions of merantau, anak rantau, kampung and other terms used on the site.",
-  },
-  {
-    path: "/contact",
-    title: "Contact",
-    description:
-      "Sample contact details and a clear explanation that nothing is monitored.",
-  },
-];
+const canonical = (path: string) =>
+  `${siteUrl}${path === "/" ? "" : path}`;
 
 export function siteFactsMarkdown() {
   const facts = content.about.key_facts
     .map((fact) => `- ${fact.label}: ${fact.value}`)
     .join("\n");
-  const chapterList = chapters.map((chapter) => `- ${chapter.name} (${chapter.city})`).join("\n");
+  const chapterList = chapters
+    .map((chapter) => `- ${chapter.name} (${chapter.city})`)
+    .join("\n");
 
   return `# ${siteName}
 
-> ${siteDescription}
+> ${siteAnswer}
 
 ${siteTagline}
+
+Canonical: ${siteUrl}/
+
+## What is Rantau UK?
+
+${siteAnswer}
 
 ## Important
 
@@ -97,12 +72,18 @@ ${contentUpdatedLabel}
 }
 
 export function llmsTxt() {
-  const pages = pageList
+  const pages = indexablePages
     .map(
       (page) =>
-        `- [${page.title}](${siteUrl}${page.path}): ${page.description}`,
+        `- [${page.title}](${canonical(page.path)}): ${page.summary}`,
     )
     .join("\n");
+
+  const policy = isIndexable
+    ? `Search and retrieval crawlers are allowed: ${searchCrawlers.join(", ")}.
+
+Training crawlers are disallowed: ${trainingCrawlers.join(", ")}.`
+    : "Indexing is disabled for this deployment. robots.txt disallows all crawlers and every HTML page sends noindex, nofollow.";
 
   return `${siteFactsMarkdown()}
 ## Pages
@@ -114,16 +95,20 @@ ${pages}
 - [llms.txt](${siteUrl}/llms.txt): this file.
 - [llms-full.txt](${siteUrl}/llms-full.txt): the main content in one Markdown file.
 - [about.md](${siteUrl}/about.md): the entity facts in Markdown.
+- [history.md](${siteUrl}/history.md): the history in Markdown.
 - [festival-rantau-2027.md](${siteUrl}/festival-rantau-2027.md): the event in Markdown.
 - [tickets.md](${siteUrl}/tickets.md): ticket tiers in Markdown.
+- [committee.md](${siteUrl}/committee.md): committee profiles in Markdown.
+- [chapters.md](${siteUrl}/chapters.md): chapter summaries in Markdown.
 - [faq.md](${siteUrl}/faq.md): the FAQ in Markdown.
 - [glossary.md](${siteUrl}/glossary.md): the glossary in Markdown.
 - [sitemap.xml](${siteUrl}/sitemap.xml): canonical URLs.
 - [robots.txt](${siteUrl}/robots.txt): crawler policy.
+- [ai-catalog.json](${siteUrl}/.well-known/ai-catalog.json): machine-readable resource index.
 
 ## Crawler policy
 
-Search and retrieval crawlers are welcome. Training crawlers are opted out by default. See robots.txt for the exact groups.
+${policy}
 `;
 }
 
@@ -140,7 +125,9 @@ export function aboutMarkdown() {
 
   return `# About Rantau UK
 
-${content.about.summary}
+Canonical: ${siteUrl}/
+
+${siteAnswer}
 
 ${content.about.description}
 
@@ -178,6 +165,30 @@ ${contentUpdatedLabel}
 `;
 }
 
+export function historyMarkdown() {
+  const milestones = content.history.milestones
+    .map(
+      (milestone) =>
+        `### ${milestone.year} — ${milestone.title}\n\n${milestone.body}`,
+    )
+    .join("\n\n");
+
+  return `# Rantau UK history
+
+Canonical: ${siteUrl}/history
+
+${siteAnswer}
+
+${content.history.intro}
+
+${milestones}
+
+## Last updated
+
+${contentUpdatedLabel}
+`;
+}
+
 export function festivalMarkdown() {
   const event = content.flagship_event;
   const highlights = event.highlights
@@ -193,6 +204,8 @@ export function festivalMarkdown() {
     .join("\n\n");
 
   return `# Festival Rantau 2027
+
+Canonical: ${siteUrl}/festival-rantau-2027
 
 ${event.description}
 
@@ -229,6 +242,8 @@ export function ticketsMarkdown() {
 
   return `# Festival Rantau 2027 tickets
 
+Canonical: ${siteUrl}/tickets
+
 | Pass | Price |
 | --- | --- |
 ${tickets}
@@ -239,8 +254,55 @@ ${tickets}
 - Venue: ${event.venue}
 - Dates: ${event.dates.display}, ${event.hours}
 - Timezone: ${event.dates.timezone}
+- Festival page: ${siteUrl}/festival-rantau-2027
 
 **This is a fictional demonstration.** Nothing is sold, charged or stored.
+
+## Last updated
+
+${contentUpdatedLabel}
+`;
+}
+
+export function committeeMarkdown() {
+  const members = committeeMembers
+    .map(
+      (member) =>
+        `### ${member.name} — ${member.role}\n\n- Hometown: ${member.hometown}\n- UK base: ${member.uk_base}\n- Bio: ${member.bio}\n- Quote: “${member.quote}”`,
+    )
+    .join("\n\n");
+
+  return `# Rantau UK committee 2025–2027
+
+Canonical: ${siteUrl}/committee
+
+${content.committee.intro}
+
+${members}
+
+All names and biographies are fictional demo content.
+
+## Last updated
+
+${contentUpdatedLabel}
+`;
+}
+
+export function chaptersMarkdown() {
+  const items = chapters
+    .map(
+      (chapter) =>
+        `### ${chapter.name} (${chapter.city})\n\n${chapter.longDescription}\n\nCanonical: ${siteUrl}/chapters/${chapter.slug}`,
+    )
+    .join("\n\n");
+
+  return `# Rantau UK chapters
+
+Canonical: ${siteUrl}/chapters
+
+${siteAnswer}
+
+${items}
 
 ## Last updated
 
@@ -260,6 +322,10 @@ export function faqMarkdown() {
 
   return `# Rantau UK frequently asked questions
 
+Canonical: ${siteUrl}/faq
+
+${siteAnswer}
+
 ${groups}
 
 ## Last updated
@@ -278,29 +344,9 @@ export function glossaryMarkdown() {
 
   return `# Malay and Malaysian glossary
 
+Canonical: ${siteUrl}/glossary
+
 ${terms}
-
-## Last updated
-
-${contentUpdatedLabel}
-`;
-}
-
-export function committeeMarkdown() {
-  const members = committeeMembers
-    .map(
-      (member) =>
-        `### ${member.name} — ${member.role}\n\n- Hometown: ${member.hometown}\n- UK base: ${member.uk_base}\n- Bio: ${member.bio}\n- Quote: “${member.quote}”`,
-    )
-    .join("\n\n");
-
-  return `# Rantau UK committee 2025–2027
-
-${content.committee.intro}
-
-${members}
-
-All names and biographies are fictional demo content.
 
 ## Last updated
 
@@ -312,16 +358,12 @@ export function llmsFullTxt() {
   return [
     siteFactsMarkdown(),
     aboutMarkdown(),
+    historyMarkdown(),
     festivalMarkdown(),
     ticketsMarkdown(),
     committeeMarkdown(),
+    chaptersMarkdown(),
     faqMarkdown(),
     glossaryMarkdown(),
-    `## Chapters\n\n${chapters
-      .map(
-        (chapter) =>
-          `### ${chapter.name} (${chapter.city})\n\n${chapter.longDescription}\n\nMore: ${siteUrl}/chapters/${chapter.slug}`,
-      )
-      .join("\n\n")}`,
   ].join("\n\n---\n\n");
 }

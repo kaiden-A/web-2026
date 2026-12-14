@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { AnswerBlock, Updated } from "@/components/ui/answer-block";
 import { PageCta } from "@/components/ui/page-cta";
 import { PageHero } from "@/components/ui/page-hero";
+import { pages } from "@/data/pages";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -12,15 +13,9 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Accessibility — Rantau UK",
-  description:
-    "Rantau UK targets WCAG 2.2 AA with keyboard access, visible focus, native dialogs and reduced-motion support. Read what works and what remains limited.",
-  path: "/accessibility",
-  keywords: [
-    "Rantau UK accessibility",
-    "WCAG 2.2 AA",
-    "accessible community website",
-  ],
+  title: pages.accessibility.title,
+  description: pages.accessibility.description,
+  path: pages.accessibility.path,
 });
 
 export default function AccessibilityPage() {
